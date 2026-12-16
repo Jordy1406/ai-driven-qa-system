@@ -1,0 +1,37 @@
+# Traceability: kartu -> test case -> feature file / tag scenario (guardrail #3)
+cards:
+  - card: card-login
+    title: "Card 1 - Login"
+    feature_file: web/features/login.feature
+    feature_tag: "@card-login"
+    test_cases:
+      - { id: LGN-01, type: positive, tag: "@LGN-01", scenario: "Standard user logs in with valid credentials", status: automated }
+      - { id: LGN-02, type: negative, tag: "@LGN-02", scenario: "Login is rejected with an error message (Examples: Wrong password)", status: automated }
+      - { id: LGN-03, type: negative, tag: "@LGN-03", scenario: "Login is rejected with an error message (Examples: Locked out user)", status: automated }
+      - { id: LGN-04, type: negative, tag: "@LGN-04", scenario: "Login is rejected with an error message (Examples: Empty username)", status: automated }
+      - { id: LGN-05, type: negative, tag: "@LGN-05", scenario: "Login is rejected with an error message (Examples: Empty password)", status: automated }
+      - id: LGN-06
+        type: edge
+        tag: "@LGN-06"
+        scenario: "Username with leading/trailing spaces"
+        status: needs-clarification
+        clarification: "Apakah username dengan spasi di awal/akhir harus di-trim (login sukses) atau ditolak? Jika ditolak, pesan error apa?"
+      - { id: LGN-07, type: edge, tag: "@LGN-07", scenario: "Problem user can still log in", status: automated }
+
+  - card: card-checkout
+    title: "Card 2 - Submit Checkout Information"
+    feature_file: web/features/checkout.feature
+    feature_tag: "@card-checkout"
+    precondition: "fixture cartWithItem (web/fixtures/fixtures.ts)"
+    test_cases:
+      - { id: CHK-01, type: positive, tag: "@CHK-01", scenario: "All fields filled continues to the overview", status: automated }
+      - { id: CHK-02, type: negative, tag: "@CHK-02", scenario: "Missing required field shows an error (Examples: First Name empty)", status: automated }
+      - { id: CHK-03, type: negative, tag: "@CHK-03", scenario: "Missing required field shows an error (Examples: Last Name empty)", status: automated }
+      - { id: CHK-04, type: negative, tag: "@CHK-04", scenario: "Missing required field shows an error (Examples: Postal Code empty)", status: automated }
+      - { id: CHK-05, type: negative, tag: "@CHK-05", scenario: "Cancel returns to the cart", status: automated }
+      - id: CHK-06
+        type: edge
+        tag: "@CHK-06"
+        scenario: "Postal Code containing letters"
+        status: needs-clarification
+        clarification: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak, pesan error apa?"

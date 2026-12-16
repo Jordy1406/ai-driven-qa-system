@@ -1,0 +1,50 @@
+# Progress — Sprint Pra-Kelas (16 Des 2026 – 17 Jan 2027)
+
+Acuan: Roadmap AI-Driven QA System (Claude Doc). Kelas: Minggu, 17 Jan 2027, 13.30–16.30 WIB.
+Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turut tanpa retry.
+
+## Status backlog
+
+| # | Item | Prio | Timebox | Status |
+|---|------|------|---------|--------|
+| 1 | Setup Mac, Claude Code, connector Trello & GitHub | P1 | 4 j | 🟡 Mac, Claude Code, gh, k6, Appium + driver siap; sisa: `gh auth login`, connector Trello |
+| 2 | Repo mini, CLAUDE.md, golden set 2 card | P1 | 4 j | ✅ 16 Des — repo + CLAUDE.md v0 + golden set Login & Checkout (script manual sebagai patokan) |
+| 3 | Alur AI Web 01 → 04 untuk 2 card | P1 | 10 j | ⬜ |
+| 4 | Eksperimen model × harness + log token | P1 | 4 j | ⬜ (template `docs/token-log.md` siap) |
+| 5 | Buku error + prompt v2 vs golden set | P1 | 5 j | 🟡 2/10 kasus tercatat di `docs/error-book.md` |
+| 6 | 1 skill buatan sendiri | P1 | 2 j | ⬜ |
+| 7 | Catatan SDLC/STLC, demo 5 menit, pertanyaan | P1 | 4 j | ⬜ |
+| 8 | CI GitHub Actions | P2 | 3 j | ⬜ |
+| 9 | k6 smoke QuickPizza | P2 | 2 j | ⬜ (folder `perf/` siap) |
+| 10 | Android smoke emulator | P2 | 5 j | ⬜ |
+| 11 | iOS smoke simulator | P2 | 5 j | ⬜ |
+| 12 | Desktop smoke (Electron) | P3 | 3 j | ⬜ |
+
+## Exit criteria
+- [ ] Repo mini jalan dan CI hijau — repo ✅, CI belum
+- [ ] 2 card golden set lewat alur 01 → 04
+- [ ] Claude terhubung ke Trello dan GitHub
+- [ ] Buku error ≥ 10 kasus + tabel token terisi; prompt v2 ≥ v1
+
+## Pertanyaan klarifikasi terbuka (human decision)
+- LGN-06: username dengan spasi di awal/akhir — di-trim atau ditolak? Pesannya apa?
+- CHK-06: Postal Code berisi huruf — valid atau tidak?
+- LGN-02: assertion pakai teks persis "Epic sadface: Username and password do not match any user in this service" — dikonfirmasi?
+
+## Log harian
+
+### 2026-12-16 (Minggu A, hari 1)
+- Baca roadmap, pilih folder `~/Documents/AI-Driven QA System`.
+- Setup Playwright TS + playwright-bdd + POM. Versi: @playwright/test 1.66.0, playwright-bdd 9.2.1, typescript 7.0.2, Node v22.23.2.
+- Golden suite: 11 skenario + 1 setup lulus, 2 skip (@clarification). Hijau 3x berturut-turut tanpa retry (≈3.5–4.5 s), diverifikasi ulang manual.
+- Macet: TS 7 menghapus `moduleResolution=node10` → pakai `bundler`. Login test bisa lolos walau storageState bocor → tambah guard step "no active session".
+- Belum di-commit (git init saja).
+- Next: commit awal → connector Trello & GitHub (item 1) → tulis 2 card di Trello (Minggu B).
+- Install tools Minggu A:
+  - `gh` 2.107.0 ✅ (belum login: `gh auth login`)
+  - k6 2.4.0 ✅
+  - Appium 4.1.0 ✅ (latest; roadmap menyebut Appium 3), driver uiautomator2 10.8.6 + xcuitest 13.11.1 ✅
+  - Appium Inspector 2024.2.2 sudah terpasang sebelumnya (cask Homebrew di-disable sejak 2026-09-01 → update manual dari GitHub Releases kalau perlu)
+  - `appium driver doctor xcuitest`: 0 fix ✅
+  - `appium driver doctor uiautomator2`: 0 fix wajib ✅ — `ANDROID_HOME` sudah ditambah ke `~/.zshrc` (backup: `~/.zshrc.bak-20261216`; SDK di `~/Library/Android/sdk`, 6 AVD tersedia)
+  - Sisa setup: `gh auth login`, connector Trello di app Claude, Trello board percobaan.

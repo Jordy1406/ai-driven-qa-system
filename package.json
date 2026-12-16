@@ -1,0 +1,21 @@
+{
+  "name": "ai-driven-qa-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-Driven QA System - Playwright + playwright-bdd (POM + Gherkin) untuk SauceDemo",
+  "scripts": {
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:golden": "bddgen && playwright test --project=golden",
+    "smoke": "bddgen && playwright test --project=golden --grep \"@LGN-01|@CHK-01\"",
+    "report": "playwright show-report",
+    "typecheck": "bddgen && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "playwright-bdd": "^9.2.1",
+    "typescript": "^7.0.2"
+  }
+}

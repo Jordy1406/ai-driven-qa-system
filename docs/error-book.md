@@ -1,0 +1,45 @@
+# Buku Error (Error Book)
+
+Catat setiap kesalahan AI / tooling agar pola berulang bisa dicegah. Satu entri per kejadian.
+
+## Kategori (tetap — jangan tambah tanpa keputusan tim)
+| Kode | Kategori | Contoh |
+|---|---|---|
+| KK | **Konteks kurang** | AI tidak tahu struktur repo / aturan bisnis yang relevan |
+| IA | **Instruksi ambigu** | Prompt/kartu bisa ditafsirkan lebih dari satu cara |
+| SH | **Selector halusinasi** | AI memakai `data-test` / role yang tidak ada di aplikasi |
+| AL | **Assertion lemah** | Test bisa hijau walau perilaku salah |
+| TC | **Tool/connector gagal** | MCP/CLI/browser tool error, timeout, tidak tersedia |
+| EN | **Environment** | Versi Node/TS/browser, path, network, config |
+
+## Template entri
+```
+### [YYYY-MM-DD] <judul singkat>
+- Kategori: <KK|IA|SH|AL|TC|EN>
+- Tugas / kartu:
+- Gejala (pesan error / bukti):
+- Akar masalah:
+- Perbaikan:
+- Pencegahan (aturan/guardrail baru?):
+- Ditemukan oleh: <AI|QA>   Confidence perbaikan: <tinggi|sedang|rendah>
+```
+
+## Entri
+
+### [2026-12-16] TypeScript 7 menolak `moduleResolution: node10`
+- Kategori: EN
+- Tugas / kartu: setup repo awal
+- Gejala: `tsc --noEmit` -> `error TS5108: Option 'moduleResolution=node10' has been removed.`
+- Akar masalah: `typescript@latest` = 7.x (compiler native) sudah menghapus `node10`/`node`; template tsconfig lama masih memakainya.
+- Perbaikan: `tsconfig.json` -> `"module": "preserve"`, `"moduleResolution": "bundler"` (Playwright tetap mentranspile sendiri).
+- Pencegahan: cek major version TS sebelum menyalin tsconfig lama.
+- Ditemukan oleh: AI   Confidence perbaikan: tinggi
+
+### [2026-12-16] Risiko "hijau palsu": scenario login bisa lulus walau storageState bocor
+- Kategori: AL
+- Tugas / kartu: card-login (LGN-01..07)
+- Gejala: Halaman `/` SauceDemo tetap menampilkan form login walau cookie `session-username` ada, sehingga test login tidak membuktikan context benar-benar bersih.
+- Akar masalah: syarat "login tanpa storageState" tidak punya assertion.
+- Perbaikan: step Background `Given I have no active session` meng-assert tidak ada cookie `session-username`. Diverifikasi negatif: tanpa tag `@no-auth`, LGN-01 GAGAL (cookie terdeteksi).
+- Pencegahan: setiap precondition lingkungan harus punya assertion eksplisit.
+- Ditemukan oleh: AI   Confidence perbaikan: tinggi
