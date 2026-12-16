@@ -47,3 +47,11 @@ npm run report                # buka HTML report
 ```
 Catatan: setelah mengubah `.feature` atau steps, jalankan `npx bddgen` sebelum `npx playwright test`
 (script npm sudah melakukannya otomatis).
+
+## Alur AI 01 → 04 (agent, skill, MCP)
+- Subagent di `.claude/agents/`: `qa-requirement-analyst` (01), `qa-automation-engineer` (02),
+  `qa-test-runner` (03), `qa-bug-reporter` (04), `qa-debugger` (heal locator + diagnosa output AI ngaco).
+- Skill `/qa-flow <card-id>` (`.claude/skills/qa-flow/`) mengorkestrasi 01→04 dengan gate persetujuan QA.
+- Template prompt berversi di `prompts/` (v1). Eksperimen = tambah `.v2.md`, bandingkan dengan golden set.
+- MCP `playwright` (`.mcp.json`, versi di-pin) dipakai agent untuk melihat aplikasi asli sebelum menulis locator / expected.
+- Input kartu: `requirements/<card-id>.md`. Output: `docs/test-design/`, `docs/bug-reports/`.

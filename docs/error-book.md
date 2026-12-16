@@ -43,3 +43,12 @@ Catat setiap kesalahan AI / tooling agar pola berulang bisa dicegah. Satu entri 
 - Perbaikan: step Background `Given I have no active session` meng-assert tidak ada cookie `session-username`. Diverifikasi negatif: tanpa tag `@no-auth`, LGN-01 GAGAL (cookie terdeteksi).
 - Pencegahan: setiap precondition lingkungan harus punya assertion eksplisit.
 - Ditemukan oleh: AI   Confidence perbaikan: tinggi
+
+### [2026-12-16] CI GitHub Actions tidak jalan: akun terkunci billing
+- Kategori: EN
+- Tugas / kartu: setup CI (backlog #8)
+- Gejala: run `startup_failure` (workflow `path: BuildFailed`); setelah repo public: "The job was not started because your account is locked due to a billing issue."; upload report: "Artifact storage quota has been hit".
+- Akar masalah: akun GitHub terkunci billing → repo private tidak bisa menjalankan Actions sama sekali (termasuk self-hosted), GitHub-hosted runner diblok, kuota artifact habis.
+- Perbaikan: repo public + self-hosted runner di Mac (`runs-on: [self-hosted, macOS, qa-mac]`), job di-skip untuk PR fork, upload artifact `continue-on-error`. Cadangan: `npm run ci:local`.
+- Pencegahan: cek status billing akun sebelum debug file workflow; baca annotation run dulu, bukan menebak dari YAML (2 commit pertama salah arah: versi action).
+- Ditemukan oleh: AI   Confidence perbaikan: tinggi (run 49819313102 pass)
