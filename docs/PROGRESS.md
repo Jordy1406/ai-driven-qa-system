@@ -56,3 +56,4 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
   folder `requirements/`, `docs/test-design/`, `docs/bug-reports/`, CI `.github/workflows/golden.yml` (item 8, belum di-push).
 - Golden suite tetap hijau 3x berturut-turut (12 passed, 2 skipped, ≈3.5–4.5 s).
 - Belum: kartu di `requirements/`, connector Trello, secret `SAUCE_PASSWORD` di GitHub (opsional, ada fallback), uji `/qa-flow` end-to-end.
+- CI (item 8) ✅ hijau di PR #1 via self-hosted runner Mac (gratis; akun GitHub terkunci billing). Repo jadi public. Cadangan `npm run ci:local`.
