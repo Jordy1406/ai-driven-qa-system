@@ -48,3 +48,11 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
   - `appium driver doctor xcuitest`: 0 fix ✅
   - `appium driver doctor uiautomator2`: 0 fix wajib ✅ — `ANDROID_HOME` sudah ditambah ke `~/.zshrc` (backup: `~/.zshrc.bak-20261216`; SDK di `~/Library/Android/sdk`, 6 AVD tersedia)
   - Sisa setup: connector Trello di app Claude, Trello board percobaan.
+
+### 2026-12-16 (malam) — cek kesiapan vs materi kelas
+- Bandingkan repo dengan poster kelas → peta di `docs/kurikulum-map.md`.
+- Tambah: 5 subagent `.claude/agents/` (01 analyst, 02 automation, 03 runner, 04 bug reporter, debugger),
+  skill `/qa-flow`, prompt v1 di `prompts/`, MCP Playwright (`.mcp.json`, pin 0.0.86),
+  folder `requirements/`, `docs/test-design/`, `docs/bug-reports/`, CI `.github/workflows/golden.yml` (item 8, belum di-push).
+- Golden suite tetap hijau 3x berturut-turut (12 passed, 2 skipped, ≈3.5–4.5 s).
+- Belum: kartu di `requirements/`, connector Trello, secret `SAUCE_PASSWORD` di GitHub (opsional, ada fallback), uji `/qa-flow` end-to-end.
