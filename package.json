@@ -9,7 +9,8 @@
     "test:golden": "bddgen && playwright test --project=golden",
     "smoke": "bddgen && playwright test --project=golden --grep \"@LGN-01|@CHK-01\"",
     "report": "playwright show-report",
-    "typecheck": "bddgen && tsc --noEmit"
+    "typecheck": "bddgen && tsc --noEmit",
+    "ci:local": "bash scripts/ci-local.sh"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
