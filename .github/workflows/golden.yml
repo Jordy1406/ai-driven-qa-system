@@ -7,6 +7,8 @@ on:
 
 jobs:
   golden:
+    # Self-hosted runner = Mac pribadi: jangan jalankan kode dari PR fork.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, macOS, qa-mac]
     timeout-minutes: 15
     env:
