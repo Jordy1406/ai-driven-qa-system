@@ -57,3 +57,5 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 - Golden suite tetap hijau 3x berturut-turut (12 passed, 2 skipped, ≈3.5–4.5 s).
 - Belum: kartu di `requirements/`, connector Trello, secret `SAUCE_PASSWORD` di GitHub (opsional, ada fallback), uji `/qa-flow` end-to-end.
 - CI (item 8) ✅ hijau di PR #1 via self-hosted runner Mac (gratis; akun GitHub terkunci billing). Repo jadi public. Cadangan `npm run ci:local`.
+- Next (17 Des): tes MCP Playwright → #9 k6 (threshold dari QA, atau ukur saja) → #10 Android → #11 iOS → #12 Desktop,
+  masing-masing branch + PR + CI hijau. Lalu `/qa-flow` dengan 2 kartu dari QA. Tetap manual: Trello, skill sendiri, catatan SDLC/STLC, merge PR #1.
