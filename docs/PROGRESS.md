@@ -38,7 +38,7 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 - Setup Playwright TS + playwright-bdd + POM. Versi: @playwright/test 1.66.0, playwright-bdd 9.2.1, typescript 7.0.2, Node v22.23.2.
 - Golden suite: 11 skenario + 1 setup lulus, 2 skip (@clarification). Hijau 3x berturut-turut tanpa retry (≈3.5–4.5 s), diverifikasi ulang manual.
 - Macet: TS 7 menghapus `moduleResolution=node10` → pakai `bundler`. Login test bisa lolos walau storageState bocor → tambah guard step "no active session".
-- Belum di-commit (git init saja).
+- Commit awal `78e7c3c` di branch `main`. Belum di-push (menunggu `gh auth login`).
 - Next: commit awal → connector Trello & GitHub (item 1) → tulis 2 card di Trello (Minggu B).
 - Install tools Minggu A:
   - `gh` 2.107.0 ✅ (belum login: `gh auth login`)
