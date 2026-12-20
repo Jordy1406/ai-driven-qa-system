@@ -41,5 +41,12 @@ export default defineConfig({
       dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'], storageState: STANDARD_USER_AUTH },
     },
+    {
+      // API fungsional (roadmap A2). Restful Booker = server demo publik, hanya smoke.
+      name: 'api',
+      testDir: './api',
+      testMatch: /.*\.api\.spec\.ts/,
+      use: { baseURL: process.env.API_BASE_URL || 'https://restful-booker.herokuapp.com' },
+    },
   ],
 });

@@ -18,7 +18,9 @@
     "devices": "bash scripts/devices.sh",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "test:api": "k6 run -e PROFILE=smoke perf/tests/booking.test.js",
+    "test:api:func": "playwright test --project=api"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -33,7 +35,8 @@
     "playwright-bdd": "^9.2.1",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "zod": "^3.25.76"
   },
   "lint-staged": {
     "*.{ts,js,mjs}": [

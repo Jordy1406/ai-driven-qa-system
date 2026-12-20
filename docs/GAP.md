@@ -33,8 +33,8 @@ Keputusan utama: **pertahankan struktur & tool user** (BDD tetap), ambil kode co
 | `projects/web/pages/` | `web/pages/` |
 | `projects/web/tests/*.spec.ts` | `web/features/*.feature` + `web/steps/*.steps.ts` (spec ter-generate di `.features-gen/`) |
 | `projects/web/tests/auth.setup.ts` | `web/setup/auth.setup.ts` |
-| `projects/web/tests/api/` | `api/` (usulan, T2) |
-| `projects/api/` (k6) | `perf/` (usulan, T2) |
+| `projects/web/tests/api/` | `api/` (project Playwright `api`) |
+| `projects/api/` (k6) | `perf/` (`npm run test:api`) |
 | `projects/native/` | `mobile/` (usulan, T2; config mac ikut di sini) |
 | `maestro/flows/` | `mobile/maestro/flows/` (usulan) |
 | `apps/` | `apps/` (baru, tidak di-commit) |
