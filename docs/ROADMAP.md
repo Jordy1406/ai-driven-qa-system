@@ -89,7 +89,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [ ] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada
 - [ ] F5.5 [MANUAL] Connector GitHub MCP: buat fine-grained token (Issues: read/write, repo ini saja), lalu `claude mcp add` (lihat README) — cek: `claude mcp list` menampilkan github
 - [ ] F5.6 Satu issue dibuat dari draft bug report lewat GitHub MCP, setelah user menyetujui teksnya — cek: link issue dicatat di `docs/PROGRESS.md`
-- [ ] F5.7 Skill `test-failure-triage` dipakai pada satu test gagal, hasilnya di `docs/examples/triage.md` — cek: file ada
+- [x] F5.7 Skill `test-failure-triage` dipakai pada satu test gagal, hasilnya di `docs/examples/triage.md` — cek: file ada (2026-12-20)
 - [ ] F5.8 Plugin: bungkus skill triage + subagent reviewer + hook + MCP jadi plugin lokal `plugins/qa-kit`, tes dengan `claude --plugin-dir`, plus coba satu plugin dari marketplace resmi lewat `/plugin` — cek: `plugins/qa-kit/.claude-plugin/plugin.json` ada
 
 ## Fase 6 — CI & report (Minggu 7)

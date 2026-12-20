@@ -74,3 +74,4 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 ### 2026-12-20 — Minggu 2 (latihan materi kelas)
 - A1 ✅ kode k6 kit → `perf/` (config, lib, tests, data). `npm run test:api` (smoke 1 VU 30 s ke Restful Booker): p95 341 ms < 800 (threshold dari ROADMAP/kit, bukan karangan AI), http_req_failed 0% (0/51), checks 85/85.
 - A2 ✅ `api/booking.api.spec.ts` + project Playwright `api` (baseURL Restful Booker, `API_BASE_URL` bisa diganti) + zod 3.25.76. `npm run test:api:func`: 2 passed.
+- F5.7 ✅ drill locator `checkout` → `checkout-btn` di branch sementara: CHK-01 merah 3/3 → skill triage: kategori Locator (bukti error + error-context + MCP) → perbaikan 1 baris → 4 passed. `docs/examples/triage.md`; branch `drill/triage` dihapus.
