@@ -1,7 +1,7 @@
 import { check, group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { pickProfile } from '../config/profiles.js';
-import { post, get } from '../lib/client.js';
+import { post, get, put, patch, del } from '../lib/client.js';
 
 const PROFILE = __ENV.PROFILE || 'smoke';
 const guests = new SharedArray('guests', () => JSON.parse(open('../data/users.json')));
@@ -17,6 +17,8 @@ export const options = {
 };
 
 export default function () {
+  let token;
+  let id;
   group('auth', () => {
     // Kredensial demo publik bawaan Restful Booker. Untuk API sendiri pakai -e API_USER / -e API_PASSWORD.
     const res = post('/auth', {
@@ -27,6 +29,7 @@ export default function () {
       'auth 200': (r) => r.status === 200,
       'dapat token': (r) => !!r.json('token'),
     });
+    token = res.json('token');
   });
 
   group('buat & ambil booking', () => {
@@ -39,12 +42,36 @@ export default function () {
     const created = post('/booking', body);
     check(created, { 'create 200': (r) => r.status === 200 });
 
-    const id = created.json('bookingid');
+    id = created.json('bookingid');
     const got = get(`/booking/${id}`);
     check(got, {
       'get 200': (r) => r.status === 200,
       'nama cocok': (r) => r.json('firstname') === guest.firstname,
     });
+  });
+
+  group('ubah & hapus booking', () => {
+    if (!token || !id) return; // auth/create gagal: check di atas sudah merah
+
+    const updated = put(
+      `/booking/${id}`,
+      { ...guests[0], depositpaid: false, bookingdates: { checkin: '2027-01-17', checkout: '2027-01-19' } },
+      token,
+    );
+    check(updated, { 'put 200': (r) => r.status === 200 });
+
+    const patched = patch(`/booking/${id}`, { firstname: 'Patched' }, token);
+    check(patched, {
+      'patch 200': (r) => r.status === 200,
+      'patch mengubah nama': (r) => r.json('firstname') === 'Patched',
+    });
+
+    const removed = del(`/booking/${id}`, token);
+    check(removed, { 'delete 201': (r) => r.status === 201 }); // perilaku Restful Booker
+
+    // 404 di sini memang diharapkan: jangan dihitung http_req_failed
+    const gone = get(`/booking/${id}`, {}, { expectedStatuses: [404] });
+    check(gone, { 'setelah delete 404': (r) => r.status === 404 });
   });
 
   sleep(1);
