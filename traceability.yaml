@@ -35,3 +35,28 @@ cards:
         scenario: "Postal Code containing letters"
         status: needs-clarification
         clarification: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak, pesan error apa?"
+      - { id: CHK-07, type: positive, tag: "@CHK-07", scenario: "Complete checkout shows the order confirmation", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+      - { id: CHK-08, type: positive, tag: "@CHK-08", scenario: "Order total equals item total plus tax", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-cart
+    title: "Cart"
+    feature_file: web/features/cart.feature
+    feature_tag: "@card-cart"
+    precondition: "fixture cartWithItem (web/fixtures/fixtures.ts)"
+    test_cases:
+      - { id: CRT-01, type: negative, tag: "@CRT-01", scenario: "Removing the only item empties the cart", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-catalog
+    title: "Catalog sorting"
+    feature_file: web/features/catalog.feature
+    feature_tag: "@card-catalog"
+    test_cases:
+      - { id: SRT-01, type: positive, tag: "@SRT-01", scenario: "Sort by price from low to high", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+      - { id: SRT-02, type: positive, tag: "@SRT-02", scenario: "Sort by name from Z to A", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-menu
+    title: "Side menu / logout"
+    feature_file: web/features/menu.feature
+    feature_tag: "@card-menu"
+    test_cases:
+      - { id: LGO-01, type: positive, tag: "@LGO-01", scenario: "Logout returns to the login page and ends the session", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }

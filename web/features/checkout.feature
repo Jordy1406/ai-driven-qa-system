@@ -44,6 +44,22 @@ Feature: Submit Checkout Information
     When I cancel the checkout
     Then I should be back on the cart page
 
+  # CHK-07..08: draf AI dari ROADMAP F1.3 (menunggu review QA, guardrail #1)
+  @CHK-07 @positive @smoke
+  Scenario: Complete checkout shows the order confirmation
+    When I fill the checkout information with "valid" data
+    And I continue the checkout
+    And I finish the checkout
+    Then I should see the order confirmation
+    And my cart should be empty
+
+  @CHK-08 @positive
+  Scenario: Order total equals item total plus tax
+    When I fill the checkout information with "valid" data
+    And I continue the checkout
+    Then I should see the "Checkout: Overview" page
+    And the order total should equal the item total plus tax
+
   # CLARIFICATION NEEDED (guardrail #6): tidak ada aturan tertulis apakah Postal Code
   # boleh berisi huruf. AI WAJIB bertanya ke QA/PO, bukan mengarang validasi.
   # Pertanyaan: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak,

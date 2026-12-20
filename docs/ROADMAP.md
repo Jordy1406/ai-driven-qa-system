@@ -45,7 +45,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 - [x] F1.1 Test bawaan hijau — cek: `npm run test:web` exit 0 (sudah ada: npm run test:golden / npm run smoke, lihat GAP.md)
 - [x] F1.2 Page object `CartPage.ts` dan `CheckoutPage.ts` — cek: file ada di `projects/web/pages/` (2026-12-20: CartPage diperluas + CheckoutOverviewPage.summary() + CheckoutCompletePage baru di web/pages/; assertion tetap di step Then)
-- [ ] F1.3 Total minimal 10 test web (login, keranjang, checkout lengkap, sort, logout) — cek: audit menghitung `test(` di `projects/web/tests` (tanpa `api/`) >= 10
+- [x] F1.3 Total minimal 10 test web (login, keranjang, checkout lengkap, sort, logout) — cek: audit menghitung `test(` di `projects/web/tests` (tanpa `api/`) >= 10 (2026-12-20: 20 skenario BDD di web/features; audit tidak bisa menghitung .feature, lihat GAP.md)
 - [ ] F1.4 Satu test dibuat lewat `/tocode` + Playwright MCP, direview pakai checklist di `AGENTS.md`, catatannya di `docs/examples/web-ai-test.md` — cek: file ada
 - [ ] F1.5 Baseline visual dibuat: `VISUAL=1 npm run test:web -- --grep @visual --update-snapshots` — cek: folder `*-snapshots` ada
 

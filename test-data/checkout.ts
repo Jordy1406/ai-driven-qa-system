@@ -12,3 +12,9 @@ export const checkoutErrors = {
 
 // Produk default untuk precondition cartWithItem (data-test slug SauceDemo).
 export const defaultProduct = 'sauce-labs-backpack';
+
+// Teks halaman konfirmasi (diverifikasi lewat Playwright MCP, 2026-12-20).
+export const checkoutComplete = {
+  title: 'Checkout: Complete!',
+  header: 'Thank you for your order!',
+} as const;
