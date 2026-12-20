@@ -40,6 +40,10 @@ export default defineConfig({
       testDir: bddTestDir,
       dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'], storageState: STANDARD_USER_AUTH },
+      // @visual hanya jalan dengan VISUAL=1 (baseline khusus macOS lokal, ROADMAP F1.5).
+      grepInvert: process.env.VISUAL ? undefined : /@visual/,
+      // Snapshot disimpan di luar .features-gen/ (di-gitignore) supaya baseline ikut di-commit.
+      snapshotPathTemplate: 'web/__screenshots__/{testFilePath}/{arg}{-projectName}{-platform}{ext}',
     },
     {
       // API fungsional (roadmap A2). Restful Booker = server demo publik, hanya smoke.

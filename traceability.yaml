@@ -61,3 +61,11 @@ cards:
     feature_tag: "@card-menu"
     test_cases:
       - { id: LGO-01, type: positive, tag: "@LGO-01", scenario: "Logout returns to the login page and ends the session", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-visual
+    title: "Visual baseline"
+    feature_file: web/features/visual.feature
+    feature_tag: "@card-visual"
+    note: "Hanya jalan dengan VISUAL=1; baseline di web/__screenshots__/ (macOS)."
+    test_cases:
+      - { id: VIS-01, type: positive, tag: "@VIS-01", scenario: "Products page matches the approved baseline", status: automated, source: "ROADMAP F1.5 (draf AI, review QA)" }
