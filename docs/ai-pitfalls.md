@@ -10,3 +10,24 @@ Tambahkan satu bagian `##` per kejadian (audit F5.2 menghitung jumlah `##`). For
 - Kenapa salah:
 - Aturan baru di AGENTS.md (kalau terulang 2x):
 ```
+
+## Snapshot MCP mengambil halaman sebelumnya (SPA)
+- Tanggal / fase: 2026-12-20, F1.2
+- Yang diminta: catat atribut `data-test` tiap halaman alur checkout lewat Playwright MCP.
+- Yang AI lakukan (salah): membaca DOM langsung setelah klik, lalu setelah `waitForURL`; dua kali hasil "overview" berisi field halaman sebelumnya.
+- Kenapa salah: SauceDemo = React SPA, URL berubah sebelum halaman baru di-render. `$$eval` tidak auto-wait.
+- Aturan baru di AGENTS.md (kalau terulang 2x): terulang 2x → **ditambahkan** (tunggu elemen khas halaman, bukan URL).
+
+## Opsi ESLint plugin ditebak dari versi lama
+- Tanggal / fase: 2026-12-20, F0.5
+- Yang diminta: buat aturan `no-standalone-expect` mengenali Given/When/Then.
+- Yang AI lakukan (salah): memakai opsi `additionalTestBlockFunctions` → ESLint menolak config ("should NOT have more than 0 items").
+- Kenapa salah: opsi itu dari versi plugin lama; di eslint-plugin-playwright 2.x diganti `settings.playwright.globalAliases`. Diperbaiki setelah membaca README di `node_modules`.
+- Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x).
+
+## Assertion lemah di golden set (CHK-05)
+- Tanggal / fase: 2026-12-20, F1.4
+- Yang diminta (16 Des): otomasi "Cancel returns to the cart" untuk golden set.
+- Yang AI lakukan (salah): hanya mengecek URL + judul halaman keranjang, tidak mengecek isi keranjang (AC5).
+- Kenapa salah: saat bug "Cancel mengosongkan keranjang" disimulasikan, CHK-05 tetap hijau (hijau palsu). CHK-09 menutup celah ini.
+- Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x; kasus "hijau palsu" pertama tercatat di `docs/error-book.md` 16 Des → dianggap ke-2 → **ditambahkan**: setiap test baru diuji mutasi).

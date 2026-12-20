@@ -28,4 +28,7 @@
 Tulis asumsi di komentar atau tanya dulu. Jangan menebak locator: cek lewat MCP (playwright / mobile) atau minta user membuka Appium Inspector.
 
 ## Pelajaran dari kesalahan AI
+Aturan dari `docs/ai-pitfalls.md` (terulang 2x):
+- Saat membaca halaman lewat MCP/script di aplikasi SPA, tunggu elemen khas halaman itu (mis. `finish`, `complete-header`), jangan hanya URL.
+- Setiap test baru dibuktikan bisa gagal: rusak fitur/expected sementara (uji mutasi), pastikan merah, lalu kembalikan.
 Lihat `docs/ai-pitfalls.md`. Kesalahan yang terulang 2x dijadikan aturan baru di file ini.

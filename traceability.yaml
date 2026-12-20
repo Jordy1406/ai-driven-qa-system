@@ -28,7 +28,7 @@ cards:
       - { id: CHK-02, type: negative, tag: "@CHK-02", scenario: "Missing required field shows an error (Examples: First Name empty)", status: automated }
       - { id: CHK-03, type: negative, tag: "@CHK-03", scenario: "Missing required field shows an error (Examples: Last Name empty)", status: automated }
       - { id: CHK-04, type: negative, tag: "@CHK-04", scenario: "Missing required field shows an error (Examples: Postal Code empty)", status: automated }
-      - { id: CHK-05, type: negative, tag: "@CHK-05", scenario: "Cancel returns to the cart", status: automated }
+      - { id: CHK-05, type: negative, tag: "@CHK-05", scenario: "Cancel returns to the cart", status: automated, note: "assertion lemah: tidak cek isi keranjang (lihat CHK-09, docs/ai-pitfalls.md)" }
       - id: CHK-06
         type: edge
         tag: "@CHK-06"
@@ -37,6 +37,7 @@ cards:
         clarification: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak, pesan error apa?"
       - { id: CHK-07, type: positive, tag: "@CHK-07", scenario: "Complete checkout shows the order confirmation", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
       - { id: CHK-08, type: positive, tag: "@CHK-08", scenario: "Order total equals item total plus tax", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+      - { id: CHK-09, type: positive, tag: "@CHK-09", scenario: "Cancel keeps the cart contents", status: automated, source: "TC-11 via /tocode (F1.4, draf AI, review QA)" }
 
   - card: card-cart
     title: "Cart"
