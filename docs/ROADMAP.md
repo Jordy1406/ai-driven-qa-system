@@ -55,7 +55,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] A2 Test API fungsional hijau — cek: `npm run test:api:func` exit 0 (2026-12-20: api/booking.api.spec.ts, 2 passed)
 - [x] A3 CRUD lengkap: PUT, PATCH, DELETE dengan token, di Playwright dan k6 — cek: audit menemukan `request.delete` dan `http.del` (selesai 2026-12-20: `api/booking.api.spec.ts`, `perf/tests/booking.test.js`)
 - [x] A4 Dashboard HTML k6 dari run lokal (`K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=projects/api/reports/smoke.html npm run test:api`) — cek: file `.html` di `projects/api/reports/` (selesai 2026-12-20: `perf/reports/smoke.html`, di-ignore lewat `perf/reports/.gitignore`)
-- [ ] A5 Script k6 dari spec OpenAPI lewat `/k6`, hasil + review di `docs/examples/k6-openapi.md` — cek: file ada
+- [x] A5 Script k6 dari spec OpenAPI lewat `/k6`, hasil + review di `docs/examples/k6-openapi.md` — cek: file ada (selesai 2026-12-20: `perf/tests/petstore.test.js`)
 
 ## Fase 2 — Android (Minggu 3)
 
