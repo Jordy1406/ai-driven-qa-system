@@ -63,3 +63,5 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 ### 2026-12-20 — pasang kit roadmap (ai-testing-framework, mode B) + /cek-kode
 - Kit dipasang di branch `chore/install-kit` tanpa menimpa file (bentrok → `CLAUDE.kit.md`, `.mcp.kit.json`, `docs/PROGRESS.kit.md`; `settings.json` kit → `.claude/settings.kit.json`, belum aktif).
 - C0 (/cek-kode): `docs/SCAN.md` + `docs/GAP.md` ditulis; smoke 3 passed. Dicentang: F0.1, F0.2, F0.6, F1.1, O2, O3, O5, O6. TANYA dijawab ("ikut rekomendasi"): CLAUDE.kit.md digabung, tag @smoke/@regression, alias npm, kit dipindah ke ~/Projects. C0 + O7 ✅ (smoke 3 passed, web 12 passed/2 skip).
+- 2026-12-20 F0.3 ✅ brew: allure 2.46.2, gitleaks 8.30.1, maestro 2.14.0 (tap resmi, bukan curl|bash); Node 24.24.0 (nvm default) + Appium 4.1.0 (versi sama) + driver mac2 5.4.0; driver lama tidak di-update. Golden di Node 24 hijau 3x (12 passed/2 skip). CI pakai `.nvmrc`.
+- 2026-12-20 F0.4 ✅ AVD `Pixel_3a_API_34_extension_level_7_arm64-v8a` (pengganti Pixel_8, hemat disk 28 GB).

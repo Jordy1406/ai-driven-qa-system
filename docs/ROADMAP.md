@@ -34,8 +34,8 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 - [x] F0.1 [MANUAL] Install Homebrew dari https://brew.sh — cek: `command -v brew` (sudah ada: Homebrew 7.0.21)
 - [x] F0.2 [MANUAL] Install Xcode dari App Store, buka sekali, install iOS Simulator runtime (Settings > Components) — cek: `xcodebuild -version` dan `xcrun simctl list runtimes | grep iOS` (sudah ada: Xcode 27.0, iOS 17.4 + 18.4)
-- [ ] F0.3 `npm run setup` sukses (Brewfile, Node, Appium + driver, Maestro, browser Playwright) — cek: `npm run doctor` tanpa MISS kecuali item manual
-- [ ] F0.4 [MANUAL] Buka Android Studio, wizard Standard, centang SDK Command-line Tools/Platform-Tools/Emulator, buat AVD `Pixel_8` (arm64, API 34/35) — cek: `emulator -list-avds | grep Pixel_8`
+- [x] F0.3 `npm run setup` sukses (Brewfile, Node, Appium + driver, Maestro, browser Playwright) — cek: `npm run doctor` tanpa MISS kecuali item manual (2026-12-20: tools disesuaikan, bukan bootstrap.sh mentah; doctor semua OK kecuali CLI claude)
+- [x] F0.4 [MANUAL] Buka Android Studio, wizard Standard, centang SDK Command-line Tools/Platform-Tools/Emulator, buat AVD `Pixel_8` (arm64, API 34/35) — cek: `emulator -list-avds | grep Pixel_8` (pakai AVD yang ada: Pixel_3a_API_34_extension_level_7_arm64-v8a, T1)
 - [ ] F0.5 Git: `git init`, commit awal, husky aktif — cek: `.git` ada dan `.husky/_` ada
 - [x] F0.6 [MANUAL] Buat repo kosong di GitHub, lalu `git remote add origin ...` — cek: `git remote -v` (sudah ada: origin Jordy1406/ai-driven-qa-system)
 - [ ] F0.7 MCP aktif di Claude Code (playwright, mobile) — cek: `claude mcp list`
