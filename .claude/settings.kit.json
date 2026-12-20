@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(npx playwright:*)",
+      "Bash(bash scripts/audit.sh)",
+      "Bash(bash scripts/doctor.sh)",
+      "Bash(bash scripts/devices.sh)",
+      "Bash(adb devices:*)",
+      "Bash(emulator -list-avds)",
+      "Bash(xcrun simctl list:*)",
+      "Bash(xcrun xctrace list devices)",
+      "Bash(appium driver list:*)",
+      "Bash(k6 run:*)",
+      "Bash(maestro test:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [
+      "Read(./**/.env.*.real)",
+      "Read(./.auth/**)",
+      "Read(./projects/web/.auth/**)",
+      "Bash(sudo:*)",
+      "Bash(git push --force:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}
