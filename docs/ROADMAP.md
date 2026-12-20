@@ -84,7 +84,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 ## Fase 5 — Alur AI end-to-end + materi kelas (Minggu 6)
 
 - [ ] F5.1 `/alur-ai docs/examples/checkout-story.md` menghasilkan test case, kode, hasil run, dan draft bug report di `docs/examples/checkout-story/` — cek: folder berisi `testcases.md` dan `bugreport.md`
-- [ ] F5.2 `docs/ai-pitfalls.md` berisi minimal 3 kesalahan AI + aturan baru yang ditambahkan ke `AGENTS.md` — cek: audit
+- [x] F5.2 `docs/ai-pitfalls.md` berisi minimal 3 kesalahan AI + aturan baru yang ditambahkan ke `AGENTS.md` — cek: audit (audit DONE 2026-12-20: 3 catatan, 2 aturan di AGENTS.md; terus diisi)
 - [x] F5.3 Tabel AI di SDLC & STLC versi kamu di `docs/notes/ai-stlc.md` — cek: file ada (2026-12-20: draf, ditulis ulang user)
 - [ ] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada
 - [ ] F5.5 [MANUAL] Connector GitHub MCP: buat fine-grained token (Issues: read/write, repo ini saja), lalu `claude mcp add` (lihat README) — cek: `claude mcp list` menampilkan github
@@ -117,7 +117,7 @@ Sebelum kelas (Minggu 4, 8 item, sekitar 17 jam):
 - [ ] S-B1 Log metrik AI di `docs/ai-metrics.md` (dicatat sejak F1.4, rekap 9 Jan) — syarat: F1.4 — cek: file berisi minimal 5 baris data
 - [ ] S-A1 `npm run demo`: smoke web + API + Android paralel lalu Allure terbuka — syarat: F1.1, A1, A2, F2.3 — cek: script `demo` ada di package.json dan jalan hijau
 - [ ] S-A2 Naskah demo "requirement ke bug dalam 5 menit" di `docs/showcase/demo-alur-ai.md`, dilatih 2x dengan waktu tercatat — syarat: F5.1, F5.5, F5.6 — cek: file ada, waktu ≤ 7 menit
-- [ ] S-A3 Demo self-healing locator di `docs/showcase/demo-self-healing.md` — syarat: F5.7 — cek: file ada
+- [x] S-A3 Demo self-healing locator di `docs/showcase/demo-self-healing.md` — syarat: F5.7 — cek: file ada (dilatih 2026-12-20: `docs/showcase/demo-self-healing.md`)
 - [ ] S-C3 Hook demo dirapikan (lint, test terkait, tolak baca rahasia) — syarat: F5.8 — cek: hook terdaftar dan terbukti jalan
 - [ ] S-E1 README etalase versi kelas (GIF, diagram Mermaid, tabel metrik, run 3 perintah; badge menyusul di F7.1) — syarat: S-B1 — cek: README berisi blok `mermaid` dan tabel metrik
 - [ ] S-A5 [MANUAL] Video cadangan 2–3 menit (S-A1, S-A2, S-A3, S-C3), link dicatat di `docs/showcase/video.md` — syarat: S-A1, S-A2, S-A3, S-C3 — cek: file berisi link video
