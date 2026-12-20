@@ -128,3 +128,9 @@ Semua perubahan pada file user yang sudah ada ditunjukkan diff-nya dulu.
 - **T10** `.claude/settings.kit.json` (izin otomatis `npm run`, `git commit`, dll. + semua MCP proyek): kamu aktifkan sendiri (rename ke `settings.json`) atau dibiarkan? Claude tidak mengaktifkan izinnya sendiri.
 - **T11** Pindahkan `ai-testing-framework/` + zip ke `~/Projects/` (sesuai START-HERE)? (rekomendasi: ya; Claude tidak memindah file tanpa izin)
 - **T12** PR #1 (agent + CI) masih open. Merge dulu sebelum branch `chore/install-kit` ini? (keputusan kamu, guardrail #1)
+
+## Jawaban TANYA (2026-12-20)
+User: "ikut rekomendasi". Untuk yang tanpa rekomendasi dipakai default aman:
+- T1: belum ada iPhone/HP Android asli (F2.6 opsional dilewati, F3.3–F3.4 tetap setelah kelas). AVD = `Pixel_3a_API_34_extension_level_7_arm64-v8a` (pengganti `Pixel_8`). Jam belajar: belum diisi.
+- T2 ya · T3 Node 24 di F0.3 · T4 ✅ digabung ke `CLAUDE.md` · T5 ya (F0.7) · T6 ✅ `@smoke` (LGN-01, CHK-01) + `@regression` (feature) · T7 ya · T8 ✅ alias npm · T9 ya (F0.5/O4)
+- T10: `.claude/settings.kit.json` tetap tidak aktif. T11 ✅ dipindah ke `~/Projects/`. T12: PR #1 tidak di-merge Claude (keputusan user).

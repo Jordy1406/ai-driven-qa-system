@@ -62,4 +62,4 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 
 ### 2026-12-20 — pasang kit roadmap (ai-testing-framework, mode B) + /cek-kode
 - Kit dipasang di branch `chore/install-kit` tanpa menimpa file (bentrok → `CLAUDE.kit.md`, `.mcp.kit.json`, `docs/PROGRESS.kit.md`; `settings.json` kit → `.claude/settings.kit.json`, belum aktif).
-- C0 (/cek-kode): `docs/SCAN.md` + `docs/GAP.md` ditulis; smoke 3 passed. Dicentang: F0.1, F0.2, F0.6, F1.1, O2, O3, O5, O6. Menunggu jawaban TANYA T1–T12.
+- C0 (/cek-kode): `docs/SCAN.md` + `docs/GAP.md` ditulis; smoke 3 passed. Dicentang: F0.1, F0.2, F0.6, F1.1, O2, O3, O5, O6. TANYA dijawab ("ikut rekomendasi"): CLAUDE.kit.md digabung, tag @smoke/@regression, alias npm, kit dipindah ke ~/Projects. C0 + O7 ✅ (smoke 3 passed, web 12 passed/2 skip).

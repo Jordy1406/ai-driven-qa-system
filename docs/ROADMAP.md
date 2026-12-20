@@ -28,7 +28,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Langkah 0 — Cek kode yang sudah ada (wajib, sebelum apa pun)
 
-- [ ] C0 Jalankan `/cek-kode`: scan kode user, jalankan test yang ada sekali, tulis `docs/GAP.md` (peta tool, peta path, status tiap item, temuan kualitas), centang item yang sudah terpenuhi, jawab semua `TANYA` — cek: `docs/GAP.md` ada
+- [x] C0 Jalankan `/cek-kode`: scan kode user, jalankan test yang ada sekali, tulis `docs/GAP.md` (peta tool, peta path, status tiap item, temuan kualitas), centang item yang sudah terpenuhi, jawab semua `TANYA` — cek: `docs/GAP.md` ada (2026-12-20)
 
 ## Fase 0 — Setup Mac (Minggu 1)
 
@@ -149,4 +149,4 @@ Setelah kelas:
 - [ ] O4 ESLint + Prettier + husky + gitleaks — cek: `npm run lint` exit 0
 - [x] O5 Rahasia tidak ter-commit — cek: `git ls-files | grep -E '\.env\..*\.real'` kosong (sudah ada)
 - [x] O6 storageState — cek: `projects/web/tests/auth.setup.ts` ada (sudah ada: web/setup/auth.setup.ts)
-- [ ] O7 Tag @smoke/@regression dipakai di semua test baru — cek: audit
+- [x] O7 Tag @smoke/@regression dipakai di semua test baru — cek: audit (@smoke/@regression di .feature)

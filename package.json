@@ -7,10 +7,15 @@
     "bddgen": "bddgen",
     "test": "bddgen && playwright test",
     "test:golden": "bddgen && playwright test --project=golden",
-    "smoke": "bddgen && playwright test --project=golden --grep \"@LGN-01|@CHK-01\"",
+    "smoke": "bddgen && playwright test --project=golden --grep @smoke",
     "report": "playwright show-report",
     "typecheck": "bddgen && tsc --noEmit",
-    "ci:local": "bash scripts/ci-local.sh"
+    "ci:local": "bash scripts/ci-local.sh",
+    "test:web": "npm run test:golden",
+    "test:web:smoke": "npm run smoke",
+    "setup": "bash scripts/bootstrap.sh",
+    "doctor": "bash scripts/doctor.sh",
+    "devices": "bash scripts/devices.sh"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

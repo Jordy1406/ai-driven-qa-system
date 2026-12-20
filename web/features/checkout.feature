@@ -1,7 +1,7 @@
 # Card 2 - Submit Checkout Information (SauceDemo)
 # Jalan DENGAN storageState standard_user (project golden).
 # Precondition "barang di keranjang" disediakan fixture `cartWithItem`.
-@card-checkout
+@card-checkout @regression
 Feature: Submit Checkout Information
   As a logged-in shopper with an item in my cart
   I want to submit my checkout information
@@ -11,7 +11,7 @@ Feature: Submit Checkout Information
     Given I have an item in my cart
     And I am on the checkout information page
 
-  @CHK-01 @positive
+  @CHK-01 @positive @smoke
   Scenario: All fields filled continues to the overview
     When I fill the checkout information with "valid" data
     And I continue the checkout
