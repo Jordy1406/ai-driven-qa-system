@@ -85,7 +85,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 - [ ] F5.1 `/alur-ai docs/examples/checkout-story.md` menghasilkan test case, kode, hasil run, dan draft bug report di `docs/examples/checkout-story/` — cek: folder berisi `testcases.md` dan `bugreport.md`
 - [ ] F5.2 `docs/ai-pitfalls.md` berisi minimal 3 kesalahan AI + aturan baru yang ditambahkan ke `AGENTS.md` — cek: audit
-- [ ] F5.3 Tabel AI di SDLC & STLC versi kamu di `docs/notes/ai-stlc.md` — cek: file ada
+- [x] F5.3 Tabel AI di SDLC & STLC versi kamu di `docs/notes/ai-stlc.md` — cek: file ada (2026-12-20: draf, ditulis ulang user)
 - [ ] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada
 - [ ] F5.5 [MANUAL] Connector GitHub MCP: buat fine-grained token (Issues: read/write, repo ini saja), lalu `claude mcp add` (lihat README) — cek: `claude mcp list` menampilkan github
 - [ ] F5.6 Satu issue dibuat dari draft bug report lewat GitHub MCP, setelah user menyetujui teksnya — cek: link issue dicatat di `docs/PROGRESS.md`
