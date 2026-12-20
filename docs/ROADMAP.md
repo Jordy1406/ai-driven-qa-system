@@ -36,7 +36,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F0.2 [MANUAL] Install Xcode dari App Store, buka sekali, install iOS Simulator runtime (Settings > Components) — cek: `xcodebuild -version` dan `xcrun simctl list runtimes | grep iOS` (sudah ada: Xcode 27.0, iOS 17.4 + 18.4)
 - [x] F0.3 `npm run setup` sukses (Brewfile, Node, Appium + driver, Maestro, browser Playwright) — cek: `npm run doctor` tanpa MISS kecuali item manual (2026-12-20: tools disesuaikan, bukan bootstrap.sh mentah; doctor semua OK kecuali CLI claude)
 - [x] F0.4 [MANUAL] Buka Android Studio, wizard Standard, centang SDK Command-line Tools/Platform-Tools/Emulator, buat AVD `Pixel_8` (arm64, API 34/35) — cek: `emulator -list-avds | grep Pixel_8` (pakai AVD yang ada: Pixel_3a_API_34_extension_level_7_arm64-v8a, T1)
-- [ ] F0.5 Git: `git init`, commit awal, husky aktif — cek: `.git` ada dan `.husky/_` ada
+- [x] F0.5 Git: `git init`, commit awal, husky aktif — cek: `.git` ada dan `.husky/_` ada (2026-12-20: husky + lint-staged + gitleaks, hook terbukti jalan)
 - [x] F0.6 [MANUAL] Buat repo kosong di GitHub, lalu `git remote add origin ...` — cek: `git remote -v` (sudah ada: origin Jordy1406/ai-driven-qa-system)
 - [ ] F0.7 MCP aktif di Claude Code (playwright, mobile) — cek: `claude mcp list`
 - [ ] F0.8 Catatan dasar AI: model, harness, token, context window di `docs/notes/ai-basics.md` (dengan contoh angka dari `/context` dan `/usage`) — cek: file ada
@@ -143,10 +143,10 @@ Setelah kelas:
 
 ## Optimasi yang sudah termasuk di starter repo (cukup diverifikasi)
 
-- [ ] O1 Brewfile + bootstrap + doctor — cek: `npm run doctor`
+- [x] O1 Brewfile + bootstrap + doctor — cek: `npm run doctor` (doctor OK, lihat F0.3)
 - [x] O2 Versi terkunci (.nvmrc, .appium-version, package-lock.json) — cek: `package-lock.json` ada (sudah ada: package-lock.json)
 - [x] O3 `AGENTS.md` + `CLAUDE.md` — cek: file ada (sudah ada; CLAUDE.kit.md menunggu digabung)
-- [ ] O4 ESLint + Prettier + husky + gitleaks — cek: `npm run lint` exit 0
+- [x] O4 ESLint + Prettier + husky + gitleaks — cek: `npm run lint` exit 0 (lint 0 error; TS 5.9.3)
 - [x] O5 Rahasia tidak ter-commit — cek: `git ls-files | grep -E '\.env\..*\.real'` kosong (sudah ada)
 - [x] O6 storageState — cek: `projects/web/tests/auth.setup.ts` ada (sudah ada: web/setup/auth.setup.ts)
 - [x] O7 Tag @smoke/@regression dipakai di semua test baru — cek: audit (@smoke/@regression di .feature)

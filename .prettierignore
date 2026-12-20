@@ -8,3 +8,4 @@ projects/api/reports
 .features-gen
 playwright/.auth
 perf/reports
+traceability.yaml

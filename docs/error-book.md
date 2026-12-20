@@ -52,3 +52,12 @@ Catat setiap kesalahan AI / tooling agar pola berulang bisa dicegah. Satu entri 
 - Perbaikan: repo public + self-hosted runner di Mac (`runs-on: [self-hosted, macOS, qa-mac]`), job di-skip untuk PR fork, upload artifact `continue-on-error`. Cadangan: `npm run ci:local`.
 - Pencegahan: cek status billing akun sebelum debug file workflow; baca annotation run dulu, bukan menebak dari YAML (2 commit pertama salah arah: versi action).
 - Ditemukan oleh: AI   Confidence perbaikan: tinggi (run 49819313102 pass)
+
+### [2026-12-20] ESLint tidak bisa jalan dengan TypeScript 7
+- Kategori: EN
+- Tugas / kartu: roadmap F0.5/O4 (lint)
+- Gejala: `npx eslint .` → `Error: typescript-eslint does not support TS 7.0.` (peer dep `typescript >=4.8.4 <6.1.0`).
+- Akar masalah: repo memakai `typescript@latest` (7.x, compiler native); ekosistem lint belum mengejar.
+- Perbaikan: turunkan ke `typescript@5.9.3` (sama dengan starter kit). `tsconfig` (`module: preserve`, `bundler`) tetap valid; golden hijau 3x.
+- Pencegahan: sebelum menaikkan major TypeScript, cek `npm view typescript-eslint peerDependencies`.
+- Ditemukan oleh: AI   Confidence perbaikan: tinggi
