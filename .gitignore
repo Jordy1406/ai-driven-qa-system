@@ -6,3 +6,4 @@ blob-report/
 .features-gen/
 playwright/.auth/
 .DS_Store
+.playwright-mcp/

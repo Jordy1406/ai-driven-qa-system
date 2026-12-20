@@ -38,7 +38,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F0.4 [MANUAL] Buka Android Studio, wizard Standard, centang SDK Command-line Tools/Platform-Tools/Emulator, buat AVD `Pixel_8` (arm64, API 34/35) — cek: `emulator -list-avds | grep Pixel_8` (pakai AVD yang ada: Pixel_3a_API_34_extension_level_7_arm64-v8a, T1)
 - [x] F0.5 Git: `git init`, commit awal, husky aktif — cek: `.git` ada dan `.husky/_` ada (2026-12-20: husky + lint-staged + gitleaks, hook terbukti jalan)
 - [x] F0.6 [MANUAL] Buat repo kosong di GitHub, lalu `git remote add origin ...` — cek: `git remote -v` (sudah ada: origin Jordy1406/ai-driven-qa-system)
-- [ ] F0.7 MCP aktif di Claude Code (playwright, mobile) — cek: `claude mcp list`
+- [x] F0.7 MCP aktif di Claude Code (playwright, mobile) — cek: `claude mcp list` (2026-12-20: playwright@0.0.86 dites ke SauceDemo; mobile-mcp@1.0.21 terdaftar, dites di F2.2)
 - [ ] F0.8 Catatan dasar AI: model, harness, token, context window di `docs/notes/ai-basics.md` (dengan contoh angka dari `/context` dan `/usage`) — cek: file ada
 
 ## Fase 1 — Web, Playwright + MCP (Minggu 2)
