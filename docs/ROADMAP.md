@@ -32,18 +32,18 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Fase 0 — Setup Mac (Minggu 1)
 
-- [ ] F0.1 [MANUAL] Install Homebrew dari https://brew.sh — cek: `command -v brew`
-- [ ] F0.2 [MANUAL] Install Xcode dari App Store, buka sekali, install iOS Simulator runtime (Settings > Components) — cek: `xcodebuild -version` dan `xcrun simctl list runtimes | grep iOS`
+- [x] F0.1 [MANUAL] Install Homebrew dari https://brew.sh — cek: `command -v brew` (sudah ada: Homebrew 7.0.21)
+- [x] F0.2 [MANUAL] Install Xcode dari App Store, buka sekali, install iOS Simulator runtime (Settings > Components) — cek: `xcodebuild -version` dan `xcrun simctl list runtimes | grep iOS` (sudah ada: Xcode 27.0, iOS 17.4 + 18.4)
 - [ ] F0.3 `npm run setup` sukses (Brewfile, Node, Appium + driver, Maestro, browser Playwright) — cek: `npm run doctor` tanpa MISS kecuali item manual
 - [ ] F0.4 [MANUAL] Buka Android Studio, wizard Standard, centang SDK Command-line Tools/Platform-Tools/Emulator, buat AVD `Pixel_8` (arm64, API 34/35) — cek: `emulator -list-avds | grep Pixel_8`
 - [ ] F0.5 Git: `git init`, commit awal, husky aktif — cek: `.git` ada dan `.husky/_` ada
-- [ ] F0.6 [MANUAL] Buat repo kosong di GitHub, lalu `git remote add origin ...` — cek: `git remote -v`
+- [x] F0.6 [MANUAL] Buat repo kosong di GitHub, lalu `git remote add origin ...` — cek: `git remote -v` (sudah ada: origin Jordy1406/ai-driven-qa-system)
 - [ ] F0.7 MCP aktif di Claude Code (playwright, mobile) — cek: `claude mcp list`
 - [ ] F0.8 Catatan dasar AI: model, harness, token, context window di `docs/notes/ai-basics.md` (dengan contoh angka dari `/context` dan `/usage`) — cek: file ada
 
 ## Fase 1 — Web, Playwright + MCP (Minggu 2)
 
-- [ ] F1.1 Test bawaan hijau — cek: `npm run test:web` exit 0
+- [x] F1.1 Test bawaan hijau — cek: `npm run test:web` exit 0 (sudah ada: npm run test:golden / npm run smoke, lihat GAP.md)
 - [ ] F1.2 Page object `CartPage.ts` dan `CheckoutPage.ts` — cek: file ada di `projects/web/pages/`
 - [ ] F1.3 Total minimal 10 test web (login, keranjang, checkout lengkap, sort, logout) — cek: audit menghitung `test(` di `projects/web/tests` (tanpa `api/`) >= 10
 - [ ] F1.4 Satu test dibuat lewat `/tocode` + Playwright MCP, direview pakai checklist di `AGENTS.md`, catatannya di `docs/examples/web-ai-test.md` — cek: file ada
@@ -144,9 +144,9 @@ Setelah kelas:
 ## Optimasi yang sudah termasuk di starter repo (cukup diverifikasi)
 
 - [ ] O1 Brewfile + bootstrap + doctor — cek: `npm run doctor`
-- [ ] O2 Versi terkunci (.nvmrc, .appium-version, package-lock.json) — cek: `package-lock.json` ada
-- [ ] O3 `AGENTS.md` + `CLAUDE.md` — cek: file ada
+- [x] O2 Versi terkunci (.nvmrc, .appium-version, package-lock.json) — cek: `package-lock.json` ada (sudah ada: package-lock.json)
+- [x] O3 `AGENTS.md` + `CLAUDE.md` — cek: file ada (sudah ada; CLAUDE.kit.md menunggu digabung)
 - [ ] O4 ESLint + Prettier + husky + gitleaks — cek: `npm run lint` exit 0
-- [ ] O5 Rahasia tidak ter-commit — cek: `git ls-files | grep -E '\.env\..*\.real'` kosong
-- [ ] O6 storageState — cek: `projects/web/tests/auth.setup.ts` ada
+- [x] O5 Rahasia tidak ter-commit — cek: `git ls-files | grep -E '\.env\..*\.real'` kosong (sudah ada)
+- [x] O6 storageState — cek: `projects/web/tests/auth.setup.ts` ada (sudah ada: web/setup/auth.setup.ts)
 - [ ] O7 Tag @smoke/@regression dipakai di semua test baru — cek: audit

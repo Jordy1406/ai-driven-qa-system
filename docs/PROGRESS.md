@@ -59,3 +59,7 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 - CI (item 8) ✅ hijau di PR #1 via self-hosted runner Mac (gratis; akun GitHub terkunci billing). Repo jadi public. Cadangan `npm run ci:local`.
 - Next (17 Des): tes MCP Playwright → #9 k6 (threshold dari QA, atau ukur saja) → #10 Android → #11 iOS → #12 Desktop,
   masing-masing branch + PR + CI hijau. Lalu `/qa-flow` dengan 2 kartu dari QA. Tetap manual: Trello, skill sendiri, catatan SDLC/STLC, merge PR #1.
+
+### 2026-12-20 — pasang kit roadmap (ai-testing-framework, mode B) + /cek-kode
+- Kit dipasang di branch `chore/install-kit` tanpa menimpa file (bentrok → `CLAUDE.kit.md`, `.mcp.kit.json`, `docs/PROGRESS.kit.md`; `settings.json` kit → `.claude/settings.kit.json`, belum aktif).
+- C0 (/cek-kode): `docs/SCAN.md` + `docs/GAP.md` ditulis; smoke 3 passed. Dicentang: F0.1, F0.2, F0.6, F1.1, O2, O3, O5, O6. Menunggu jawaban TANYA T1–T12.
