@@ -18,8 +18,9 @@ export const options = {
   ...pickProfile(PROFILE),
   thresholds: {
     http_req_failed: ['rate<0.01'],
-    // BUKAN SLA Petstore (spec tidak menyebut angka). Sama dengan batas smoke booking.test.js; ubah lewat -e P95=...
-    http_req_duration: [`p(95)<${__ENV.P95 || 800}`],
+    // BUKAN SLA Petstore (spec tidak menyebut angka). 1500 ms = batas smoke server publik
+    // (keputusan user 2026-12-20, PLAYBOOK A1). Ubah lewat -e P95=...
+    http_req_duration: [`p(95)<${__ENV.P95 || 1500}`],
     checks: ['rate>0.99'],
   },
 };

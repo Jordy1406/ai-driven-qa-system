@@ -24,6 +24,7 @@ Schema `Pet`: required `name`, `photoUrls`; properti `id`, `name`, `category`, `
 | --- | --- | --- | --- | --- |
 | 1 | 102/102 ✓ | 0% (0/34) | 858.69 ms | ✗ p95 < 800 |
 | 2 | 114/114 ✓ | 0% (0/38) | 313.57 ms | ✓ semua |
+| 3 (threshold 1500 ms) | 90/90 ✓ | 0% (0/30) | 626.73 ms | ✓ semua |
 | Mutasi (`status=sold` dikunci, filter tidak diikuti) | 101/114 — `✗ status sesuai filter` | 0% | — | ✗ checks > 0.99 |
 
 Mutasi membuktikan check `status sesuai filter` benar-benar bisa merah; file dikembalikan setelahnya.
@@ -31,6 +32,6 @@ Mutasi membuktikan check `status sesuai filter` benar-benar bisa merah; file dik
 ## 4. Review
 - **Endpoint/field karangan?** Tidak. Semua path, parameter, enum dan field ada di potongan spec di atas.
 - **Pakai `lib/client.js`?** Tidak, menyimpang dari template: `client.js` memakai `BASE_URL` Restful Booker sebagai default, jadi script ini pakai `http.get` langsung dengan base sendiri. Kalau nanti ada >1 API, opsi rapi: ubah `client.js` jadi `makeClient(baseUrl)` (perubahan file, perlu persetujuan).
-- **Threshold masuk akal?** p95 800 ms **bukan SLA Petstore** (spec tidak menyebut angka) — hanya disamakan dengan batas smoke `booking.test.js` dari roadmap. Run 1 jebol karena lonjakan latensi server publik (max 1.21 s), run 2 jauh di bawah. Angka final = keputusan QA (guardrail #4); bisa diubah per run dengan `-e P95=...`.
+- **Threshold masuk akal?** p95 tetap **bukan SLA Petstore** (spec tidak menyebut angka). Awalnya 800 ms (batas smoke roadmap); run 1 jebol karena latensi server publik (max 1.21 s). **Keputusan user 2026-12-20:** server publik pakai p95 < 1500 ms (PLAYBOOK A1) → default script ini jadi 1500. Run ulang: p95 626.73 ms ✓, 90/90 check, 0% gagal. Server sendiri/staging tetap 800 ms.
 - **Respons 400/404 di spec** belum diuji (smoke fokus jalur sukses). Kandidat test fungsional (Playwright project `api`), bukan k6.
 - **Data publik berubah-ubah**: pet bisa dihapus orang lain di antara 2 request → `getPetById` bisa 404 sesekali. Belum terjadi di 2 run; kalau muncul, itu kategori Data (skill triage), bukan bug.

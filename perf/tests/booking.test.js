@@ -10,7 +10,8 @@ export const options = {
   ...pickProfile(PROFILE),
   thresholds: {
     http_req_failed: ['rate<0.01'], // error < 1%
-    // 95% request < 800 ms; server publik yang jauh boleh dilonggarkan: -e P95=1500
+    // Default 800 ms untuk server sendiri/staging. Server publik (Restful Booker): 1500 ms lewat -e P95=1500
+    // (keputusan user 2026-12-20, PLAYBOOK A1; npm run test:api sudah memakainya).
     http_req_duration: [`p(95)<${__ENV.P95 || 800}`],
     checks: ['rate>0.99'],
   },
