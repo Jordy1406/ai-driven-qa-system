@@ -19,3 +19,9 @@ Then('the cart page should list no items', async ({ page, cartPage }) => {
   await expect(page).toHaveURL(/\/cart\.html$/);
   await expect(cartPage.cartItems).toHaveCount(0);
 });
+
+Then('my cart should still contain the item', async ({ cartPage, inventoryPage, cartWithItem }) => {
+  await expect(cartPage.cartItems).toHaveCount(1);
+  await expect(cartPage.removeButton(cartWithItem.productSlug)).toBeVisible();
+  await expect(inventoryPage.cartBadge).toHaveText('1');
+});

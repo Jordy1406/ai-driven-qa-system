@@ -60,6 +60,13 @@ Feature: Submit Checkout Information
     Then I should see the "Checkout: Overview" page
     And the order total should equal the item total plus tax
 
+  # CHK-09: dari TC-11 (docs/examples/checkout-story/testcases.md) lewat /tocode (F1.4)
+  @CHK-09 @positive
+  Scenario: Cancel keeps the cart contents
+    When I cancel the checkout
+    Then I should be back on the cart page
+    And my cart should still contain the item
+
   # CLARIFICATION NEEDED (guardrail #6): tidak ada aturan tertulis apakah Postal Code
   # boleh berisi huruf. AI WAJIB bertanya ke QA/PO, bukan mengarang validasi.
   # Pertanyaan: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak,
