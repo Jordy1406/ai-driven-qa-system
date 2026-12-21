@@ -119,7 +119,7 @@ Sebelum kelas (Minggu 4, 8 item, sekitar 17 jam):
 - [ ] S-A2 Naskah demo "requirement ke bug dalam 5 menit" di `docs/showcase/demo-alur-ai.md`, dilatih 2x dengan waktu tercatat — syarat: F5.1, F5.5, F5.6 — cek: file ada, waktu ≤ 7 menit
 - [x] S-A3 Demo self-healing locator di `docs/showcase/demo-self-healing.md` — syarat: F5.7 — cek: file ada (dilatih 2026-12-20: `docs/showcase/demo-self-healing.md`)
 - [ ] S-C3 Hook demo dirapikan (lint, test terkait, tolak baca rahasia) — syarat: F5.8 — cek: hook terdaftar dan terbukti jalan
-- [ ] S-E1 README etalase versi kelas (GIF, diagram Mermaid, tabel metrik, run 3 perintah; badge menyusul di F7.1) — syarat: S-B1 — cek: README berisi blok `mermaid` dan tabel metrik
+- [x] S-E1 README etalase versi kelas (GIF, diagram Mermaid, tabel metrik, run 3 perintah; badge menyusul di F7.1) — syarat: S-B1 — cek: README berisi blok `mermaid` dan tabel metrik (2026-12-21: mermaid + tabel metrik + 3 perintah + "Cara dibangun"; GIF menunggu user rekam setelah S-A1)
 - [ ] S-A5 [MANUAL] Video cadangan 2–3 menit (S-A1, S-A2, S-A3, S-C3), link dicatat di `docs/showcase/video.md` — syarat: S-A1, S-A2, S-A3, S-C3 — cek: file berisi link video
 - [ ] S-E3 Slide show-and-tell 5 halaman, kerangka di `docs/showcase/slides.md` — syarat: S-A5, S-B1 — cek: file ada dan user menyetujui
 
