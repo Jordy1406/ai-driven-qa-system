@@ -1,0 +1,26 @@
+# Pertanyaan untuk mentor (F3.6) — DRAF
+
+> Draf dari Claude, disusun dari kejadian nyata di repo ini (`docs/PROGRESS.md`, `docs/ai-pitfalls.md`, `docs/error-book.md`).
+> **Tugasmu:** coret yang tidak relevan, ubah ke kalimatmu sendiri, tambah yang muncul saat Minggu 3–4 (Android/iOS). Final paling lambat 16 Jan 2027.
+> Urut prioritas: yang paling ingin kamu tanyakan di atas.
+
+## Konteks & token (materi: model, harness & token)
+1. Snapshot MCP di aplikasi SPA (SauceDemo) dua kali mengambil halaman **sebelumnya** sebelum kami menambah aturan "tunggu elemen khas halaman". Bagaimana mentor mengatur konteks/aturan agar AI tidak menebak locator dari snapshot yang basi?
+2. Dengan Claude Pro (kuota terbatas), strategi apa yang dipakai mentor: kapan `/compact`, kapan `/clear`, dan berapa banyak MCP tool yang wajar aktif sekaligus?
+
+## Cek hasil AI (materi: jalankan & cek hasil AI)
+3. Kami menemukan test lama (CHK-05) yang **tetap hijau walau fiturnya rusak** lewat uji mutasi manual. Apakah mentor memakai mutation testing otomatis (mis. Stryker) untuk test buatan AI, atau cukup checklist review?
+4. Bagaimana cara mengukur "akurasi AI" yang adil? Di `docs/ai-metrics.md` kami catat "lolos review pertama" dan "baris diubah manual". Metrik apa lagi yang dipakai di tim sungguhan?
+
+## Debug & self-healing
+5. AI menebak opsi ESLint dari versi lama (config ditolak). Bagaimana mentor memaksa AI membaca dokumentasi versi yang terpasang dulu: lewat CLAUDE.md, skill, atau MCP dokumentasi?
+6. Self-healing kami sengaja dibatasi hanya mengubah locator. Di tim mentor, siapa yang menyetujui perubahan locator hasil AI, dan apakah ada batas berapa kali boleh "heal" sebelum dianggap bug?
+
+## Requirement → bug (materi: workflow)
+7. Saat requirement tidak menjawab (mis. Q2 "First Name berisi spasi saja dianggap terisi?"), kami menandai `@clarification @skip`. Bagaimana alur tanya-jawab ini di tim nyata, dan apakah AI boleh membuat draf pertanyaan langsung ke PO?
+
+## Performance
+8. Threshold k6 untuk server publik kami longgarkan ke p95 1500 ms karena latensi dari Indonesia. Bagaimana mentor menentukan threshold awal kalau belum ada SLA tertulis?
+
+## Mobile (isi setelah Minggu 3–4)
+9. _…(contoh: locator Android vs iOS yang berbeda, emulator berat di RAM 8 GB)…_
