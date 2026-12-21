@@ -18,7 +18,40 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    // S-B3: Allure (Categories + Environment). Generate: bash scripts/allure-report.sh
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+        environmentInfo: {
+          platform: 'web',
+          device: 'Desktop Chrome (Playwright Chromium)',
+          app: process.env.BASE_URL || 'https://www.saucedemo.com',
+          commit: process.env.GITHUB_SHA || 'local',
+          node: process.version,
+        },
+        // Urutan penting: kategori pertama yang cocok dipakai (pola = kategori triase di skill test-failure-triage).
+        categories: [
+          {
+            name: 'Locator',
+            messageRegex:
+              '[\\s\\S]*(waiting for (getBy|locator)|strict mode violation|resolved to \\d+ elements)[\\s\\S]*',
+          },
+          {
+            name: 'Environment',
+            messageRegex: '[\\s\\S]*(ECONNREFUSED|ENOTFOUND|ETIMEDOUT|net::ERR_|Received: 5\\d\\d)[\\s\\S]*',
+          },
+          { name: 'Data', messageRegex: '[\\s\\S]*(Received: 40[134]|Unknown checkout data)[\\s\\S]*' },
+          { name: 'Timing', messageRegex: '[\\s\\S]*(Timeout \\d+ms exceeded|timed out)[\\s\\S]*' },
+          { name: 'Bug aplikasi (assertion)', matchedStatuses: ['failed'] },
+          { name: 'Test rusak (error non-assertion)', matchedStatuses: ['broken'] },
+        ],
+      },
+    ],
+  ],
   use: {
     baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',
     testIdAttribute: 'data-test',

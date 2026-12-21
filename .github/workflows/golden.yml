@@ -25,6 +25,12 @@ jobs:
       - run: npx playwright install chromium
       - run: npm run typecheck
       - run: npx playwright test --project=golden
+      # S-B3: Allure + history antar run (disimpan di luar workspace runner self-hosted).
+      - name: Allure report
+        if: ${{ !cancelled() }}
+        run: bash scripts/allure-report.sh
+        env:
+          ALLURE_HISTORY_DIR: ${{ runner.tool_cache }}/../allure-history/golden
       # Opsional: kuota artifact bisa habis (akun terkunci billing). Report tetap ada di
       # folder kerja runner (playwright-report/), jadi kegagalan upload tidak menggagalkan job.
       - uses: actions/upload-artifact@v7

@@ -7,3 +7,7 @@ blob-report/
 playwright/.auth/
 .DS_Store
 .playwright-mcp/
+
+# Allure (S-B3)
+allure-results/
+allure-report/
