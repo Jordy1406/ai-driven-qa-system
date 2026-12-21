@@ -68,7 +68,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Fase 3 — iOS (Minggu 4, sebelum kelas)
 
-- [ ] F3.1 [MANUAL] Unduh build simulator ke `apps/ios/MyDemoApp.app` — cek: folder ada
+- [x] F3.1 [MANUAL] Unduh build simulator ke `apps/ios/MyDemoApp.app` — cek: folder ada (2026-12-21: release 2.4.0 `SauceLabs-Demo-App.Simulator.zip`, diunduh Claude atas izin user)
 - [ ] F3.2 `.env.ios.virtual` sesuai simulator yang ada (`npm run devices`), `npm run test:ios:sim` hijau — cek: exit 0
 - [ ] F3.3 [MANUAL] iPhone asli siap: Trust komputer, Developer Mode ON, Apple ID di Xcode, signing WebDriverAgent dengan Personal Team, percayai profil developer, app ter-install dari source — cek: `xcrun xctrace list devices` menampilkan iPhone
 - [ ] F3.4 `.env.ios.real` diisi (UDID, TEAM_ID, WDA_BUNDLE_ID, IOS_BUNDLE_ID), `npm run test:ios` hijau di iPhone — cek: exit 0
