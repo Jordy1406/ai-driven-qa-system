@@ -59,7 +59,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Fase 2 — Android (Minggu 3)
 
-- [ ] F2.1 [MANUAL] Unduh APK My Demo App ke `apps/android/mydemoapp.apk` (lihat `apps/README.md`) — cek: file ada
+- [x] F2.1 [MANUAL] Unduh APK My Demo App ke `apps/android/mydemoapp.apk` (lihat `apps/README.md`) — cek: file ada (2026-12-21: diunduh Claude dengan izin user, release 2.3.0)
 - [ ] F2.2 Locator `CatalogScreen` diverifikasi lewat mobile-mcp / Appium Inspector, semua `TODO(Fase 2/3)` beres untuk Android — cek: audit
 - [ ] F2.3 `npm run test:android` hijau di emulator — cek: exit 0
 - [ ] F2.4 Minimal 5 test native (katalog, detail, keranjang, login, checkout) — cek: audit menghitung `it(` di `specs/shared` + `specs/android` >= 5
