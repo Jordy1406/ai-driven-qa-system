@@ -34,3 +34,29 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  # F6.1: API fungsional (Playwright project `api`, Restful Booker).
+  api-func:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:api:func
+
+  # F6.1: k6 SMOKE saja (server publik, p95 < 1500 ms sesuai keputusan user). Tidak ada load test di CI.
+  api-k6:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: k6 version
+      - run: k6 run -e PROFILE=smoke -e P95=1500 perf/tests/booking.test.js
