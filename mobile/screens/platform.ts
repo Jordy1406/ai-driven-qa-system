@@ -14,11 +14,3 @@ export function pick(android: string, ios?: string): string {
   if (!ios) throw new Error(`TODO(Fase 3): locator iOS untuk "${android}" belum diverifikasi`);
   return ios;
 }
-
-/** Mulai dari state bersih: data app dihapus lalu app dibuka lagi (keranjang kosong, belum login). */
-export async function resetApp() {
-  if (isIOS()) throw new Error('TODO(Fase 3): resetApp untuk iOS belum dibuat');
-  const appId = await driver.getCurrentPackage();
-  await driver.execute('mobile: clearApp', { appId });
-  await driver.activateApp(appId);
-}
