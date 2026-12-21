@@ -1,6 +1,6 @@
 # Dasar AI: model, harness, token (F0.8)
 
-Materi kelas: **Model, harness & token**. Draf oleh Claude 2026-12-20; bagian angka diisi dari `/context` dan `/usage` milik user.
+Materi kelas: **Model, harness & token**. Draf oleh Claude 2026-12-20; angka bagian 3 dari log usage asli sesi (2026-12-21). Tulis ulang dengan bahasamu sendiri.
 
 ## 1. Definisi singkat
 
@@ -25,25 +25,28 @@ Materi kelas: **Model, harness & token**. Draf oleh Claude 2026-12-20; bagian an
 | Subagent | 5 agent QA di `.claude/agents/` |
 | Runner (bukan AI) | Playwright, CI di self-hosted runner (guardrail #2) |
 
-## 3. Angka nyata (ISI OLEH USER)
+## 3. Angka nyata
 
-Jalankan di Claude Code lalu tempel hasilnya:
+Sumber: **log usage asli** sesi Claude Code `bba6c255…` (file transcript `~/.claude/projects/<repo>/<sesi>.jsonl`, field `usage` tiap respons model),
+diambil Claude 2026-12-21 atas izin user. Context per giliran = `input_tokens + cache_read_input_tokens + cache_creation_input_tokens`.
+Ini angka terukur, bukan perkiraan. Rincian per kategori (system prompt / tools / MCP / memory) **hanya** ada di layar `/context` — tempel kalau mau melengkapi.
 
-`/context` — tanggal: _isi_
-| Bagian | Token | % |
+| Momen (sesi 16–21 Des 2026, model `claude-opus-5-5`) | Context (token) | Catatan |
 | --- | --- | --- |
-| System prompt | _isi_ | _isi_ |
-| System tools | _isi_ | _isi_ |
-| MCP tools | _isi_ | _isi_ |
-| Memory / CLAUDE.md | _isi_ | _isi_ |
-| Messages (percakapan) | _isi_ | _isi_ |
-| Sisa / free | _isi_ | _isi_ |
+| Giliran pertama sesi | 36.175 | "biaya tetap": system prompt + tools + MCP + CLAUDE.md/AGENTS.md + memory, sebelum ada obrolan |
+| Puncak sebelum `/compact` | 364.572 | setelah 2 hari kerja (install kit, F0–F1, A1–A2, F5.x) |
+| Tepat setelah `/compact` (20 Des 19.08 WIB) | 67.600 | turun **81%** |
+| Saat catatan ini ditulis (21 Des) | 206.727 | naik lagi ±139 ribu dalam ±1,5 hari kerja |
+| Total token output model (637 respons) | 594.711 | yang ditulis model: kode, dokumen, perintah |
 
-`/usage` — tanggal: _isi_
+`/usage` — tanggal: _isi user (Claude tidak bisa membaca kuota paket langganan)_
 - Pemakaian sesi / 5 jam: _isi_
 - Pemakaian mingguan: _isi_
 
-Pengamatan saya: _isi (bagian mana paling besar? apa yang bisa dikurangi?)_
+Pengamatan (dari angka di atas):
+- Biaya tetap ±36 ribu token sudah terpakai sebelum mengetik apa pun; tiap MCP/skill/agent baru menambah angka ini.
+- Yang membuat context membengkak adalah **percakapan + hasil tool** (isi file, log, output MCP), bukan instruksinya.
+- `/compact` sangat efektif (−81%), tapi ringkasan bisa kehilangan detail → simpan keputusan penting di repo (`docs/PROGRESS.md`), bukan hanya di obrolan.
 
 ## 4. Kebiasaan hemat token di repo ini
 

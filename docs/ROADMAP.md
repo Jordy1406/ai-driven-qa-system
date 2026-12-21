@@ -39,7 +39,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F0.5 Git: `git init`, commit awal, husky aktif — cek: `.git` ada dan `.husky/_` ada (2026-12-20: husky + lint-staged + gitleaks, hook terbukti jalan)
 - [x] F0.6 [MANUAL] Buat repo kosong di GitHub, lalu `git remote add origin ...` — cek: `git remote -v` (sudah ada: origin Jordy1406/ai-driven-qa-system)
 - [x] F0.7 MCP aktif di Claude Code (playwright, mobile) — cek: `claude mcp list` (2026-12-20: playwright@0.0.86 dites ke SauceDemo; mobile-mcp@1.0.21 terdaftar, dites di F2.2)
-- [ ] F0.8 Catatan dasar AI: model, harness, token, context window di `docs/notes/ai-basics.md` (dengan contoh angka dari `/context` dan `/usage`) — cek: file ada
+- [x] F0.8 Catatan dasar AI: model, harness, token, context window di `docs/notes/ai-basics.md` (dengan contoh angka dari `/context` dan `/usage`) — cek: file ada (2026-12-21: angka asli dari log usage sesi; `/usage` kuota menunggu user)
 
 ## Fase 1 — Web, Playwright + MCP (Minggu 2)
 
@@ -86,7 +86,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [ ] F5.1 `/alur-ai docs/examples/checkout-story.md` menghasilkan test case, kode, hasil run, dan draft bug report di `docs/examples/checkout-story/` — cek: folder berisi `testcases.md` dan `bugreport.md`
 - [x] F5.2 `docs/ai-pitfalls.md` berisi minimal 3 kesalahan AI + aturan baru yang ditambahkan ke `AGENTS.md` — cek: audit (audit DONE 2026-12-20: 3 catatan, 2 aturan di AGENTS.md; terus diisi)
 - [x] F5.3 Tabel AI di SDLC & STLC versi kamu di `docs/notes/ai-stlc.md` — cek: file ada (2026-12-20: draf, ditulis ulang user)
-- [ ] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada
+- [x] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada (2026-12-21: `docs/notes/lab-token.md`, data log usage asli)
 - [ ] F5.5 [MANUAL] Connector GitHub MCP: buat fine-grained token (Issues: read/write, repo ini saja), lalu `claude mcp add` (lihat README) — cek: `claude mcp list` menampilkan github
 - [ ] F5.6 Satu issue dibuat dari draft bug report lewat GitHub MCP, setelah user menyetujui teksnya — cek: link issue dicatat di `docs/PROGRESS.md`
 - [x] F5.7 Skill `test-failure-triage` dipakai pada satu test gagal, hasilnya di `docs/examples/triage.md` — cek: file ada (2026-12-20)
