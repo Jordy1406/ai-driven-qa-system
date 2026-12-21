@@ -1,3 +1,5 @@
+[![tests](https://github.com/Jordy1406/ai-driven-qa-system/actions/workflows/golden.yml/badge.svg)](https://github.com/Jordy1406/ai-driven-qa-system/actions/workflows/golden.yml)
+
 # AI-Driven QA System
 
 **Framework test otomatis web + API + performa + mobile yang dibangun bersama AI (Claude Code), dengan manusia tetap memegang keputusan.**
@@ -69,6 +71,17 @@ Aturan mainnya tertulis di 8 guardrail [CLAUDE.md](./CLAUDE.md), antara lain:
 AI tidak menilai lulus/gagal (runner yang menilai), AI tidak mengarang angka SLA,
 self-healing hanya menyentuh locator, dan setiap test baru dibuktikan bisa gagal (uji mutasi).
 Kesalahan AI dicatat di [docs/ai-pitfalls.md](docs/ai-pitfalls.md), progres harian di [docs/PROGRESS.md](docs/PROGRESS.md).
+
+## Versi teruji (2026-12-21, Mac M2 / macOS)
+| Tool | Versi |
+| --- | --- |
+| Node | v24.24.0 (`.nvmrc`) |
+| Playwright | 1.66.0 |
+| k6 | v2.4.0 |
+| Appium | 4.1.0 (`.appium-version`) |
+| Driver Appium | uiautomator2 10.8.6 · xcuitest 13.11.1 · mac2 5.4.0 |
+| Maestro | 2.14.0 |
+| Xcode | 27.0 (27A266a) |
 
 ## Setup
 ```bash

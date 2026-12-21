@@ -101,7 +101,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Fase 7 — Rapikan & portfolio (Minggu 8)
 
-- [ ] F7.1 README final: tambah badge CI dan versi teruji ke README etalase dari S-E1 — cek: README berisi `badge.svg`
+- [x] F7.1 README final: tambah badge CI dan versi teruji ke README etalase dari S-E1 — cek: README berisi `badge.svg` (2026-12-21: badge workflow `golden.yml` + tabel versi teruji)
 - [ ] F7.2 Allure report terbit di GitHub Pages
 - [ ] F7.3 [MANUAL] Jadikan repo publik, hanya setelah S-E4 selesai (`gitleaks detect` bersih). Video memakai S-A5, post dikerjakan di S-E5
 
