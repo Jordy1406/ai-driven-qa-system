@@ -11,3 +11,7 @@ playwright/.auth/
 # Allure (S-B3)
 allure-results/
 allure-report/
+
+# Lighthouse CI (S-D4)
+reports/lighthouse/
+.lighthouseci/

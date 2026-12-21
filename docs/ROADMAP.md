@@ -134,7 +134,7 @@ Setelah kelas:
 - [ ] S-D1 Skenario mobile nyata — syarat: F2.4, F3.5 — cek: minimal 4 test baru bertag
 - [ ] S-D2 Contract test API dari OpenAPI — syarat: A3, A5 — cek: test contract hijau
 - [ ] S-D3 OWASP ZAP baseline di CI — syarat: F6.1 — cek: job zap ada
-- [ ] S-D4 Lighthouse CI — syarat: F6.1 — cek: job lighthouse ada
+- [x] S-D4 Lighthouse CI — syarat: F6.1 — cek: job lighthouse ada (2026-12-21: job `lighthouse`, lokal perf 99 / a11y 100)
 - [x] S-D5 Test data factory — syarat: A3 — cek: helper data dipakai minimal 2 test (selesai 2026-12-21: `api/fixtures/booking.ts`, dipakai 5 test)
 - [ ] S-E4 Repo rapi siap publik (wajib sebelum F7.3) — syarat: F7.1 — cek: CHANGELOG, LICENSE, CONTRIBUTING, tag v1.0.0, gitleaks bersih
 - [ ] S-E2 Halaman studi kasus — syarat: S-A5, S-B2 — cek: link halaman di README

@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^24.19.5",
     "allure-playwright": "^3.16.0",
