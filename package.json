@@ -20,7 +20,9 @@
     "format": "prettier --write .",
     "prepare": "husky || true",
     "test:api": "k6 run -e PROFILE=smoke -e P95=1500 perf/tests/booking.test.js",
-    "test:api:func": "playwright test --project=api"
+    "test:api:func": "playwright test --project=api",
+    "test:android": "cd mobile && npx wdio run wdio.android.conf.ts",
+    "test:android:real": "cd mobile && DEVICE=real npx wdio run wdio.android.conf.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
