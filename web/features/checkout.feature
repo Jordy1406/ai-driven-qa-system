@@ -67,12 +67,10 @@ Feature: Submit Checkout Information
     Then I should be back on the cart page
     And my cart should still contain the item
 
-  # CLARIFICATION NEEDED (guardrail #6): tidak ada aturan tertulis apakah Postal Code
-  # boleh berisi huruf. AI WAJIB bertanya ke QA/PO, bukan mengarang validasi.
-  # Pertanyaan: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak,
-  # pesan error apa yang diharapkan?"
-  @CHK-06 @edge @clarification @skip
+  # CHK-06: dulu @clarification. Q3 dijawab 2026-12-21 (testcases.md): kode pos berhuruf VALID
+  # (format internasional, mis. UK/Kanada) -> checkout lanjut ke Overview.
+  @CHK-06 @edge
   Scenario: Postal Code containing letters
     When I fill the checkout information with "postalWithLetters" data
     And I continue the checkout
-    Then the expected behaviour is pending clarification
+    Then I should see the "Checkout: Overview" page

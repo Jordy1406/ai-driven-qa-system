@@ -83,7 +83,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Fase 5 — Alur AI end-to-end + materi kelas (Minggu 6)
 
-- [ ] F5.1 `/alur-ai docs/examples/checkout-story.md` menghasilkan test case, kode, hasil run, dan draft bug report di `docs/examples/checkout-story/` — cek: folder berisi `testcases.md` dan `bugreport.md`
+- [x] F5.1 `/alur-ai docs/examples/checkout-story.md` menghasilkan test case, kode, hasil run, dan draft bug report di `docs/examples/checkout-story/` — cek: folder berisi `testcases.md` dan `bugreport.md` (2026-12-21: CHK-06/10/11, review/run/bugreport; Q1–Q4 dijawab lewat delegasi user)
 - [x] F5.2 `docs/ai-pitfalls.md` berisi minimal 3 kesalahan AI + aturan baru yang ditambahkan ke `AGENTS.md` — cek: audit (audit DONE 2026-12-20: 3 catatan, 2 aturan di AGENTS.md; terus diisi)
 - [x] F5.3 Tabel AI di SDLC & STLC versi kamu di `docs/notes/ai-stlc.md` — cek: file ada (2026-12-20: draf, ditulis ulang user)
 - [x] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada (2026-12-21: `docs/notes/lab-token.md`, data log usage asli)
@@ -114,7 +114,7 @@ Langkah detail tiap item: `docs/PLAYBOOK.md` bagian `### S-...`.
 **Gerbang setelah kelas:** item mengikuti syaratnya masing-masing (tertulis di tiap baris).
 
 Sebelum kelas (Minggu 4, 8 item, sekitar 17 jam):
-- [ ] S-B1 Log metrik AI di `docs/ai-metrics.md` (dicatat sejak F1.4, rekap 9 Jan) — syarat: F1.4 — cek: file berisi minimal 5 baris data
+- [x] S-B1 Log metrik AI di `docs/ai-metrics.md` (dicatat sejak F1.4, rekap 9 Jan) — syarat: F1.4 — cek: file berisi minimal 5 baris data (2026-12-21: 5 baris, terus dicatat; rekap 9 Jan)
 - [ ] S-A1 `npm run demo`: smoke web + API + Android paralel lalu Allure terbuka — syarat: F1.1, A1, A2, F2.3 — cek: script `demo` ada di package.json dan jalan hijau
 - [ ] S-A2 Naskah demo "requirement ke bug dalam 5 menit" di `docs/showcase/demo-alur-ai.md`, dilatih 2x dengan waktu tercatat — syarat: F5.1, F5.5, F5.6 — cek: file ada, waktu ≤ 7 menit
 - [x] S-A3 Demo self-healing locator di `docs/showcase/demo-self-healing.md` — syarat: F5.7 — cek: file ada (dilatih 2026-12-20: `docs/showcase/demo-self-healing.md`)

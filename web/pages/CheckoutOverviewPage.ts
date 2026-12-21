@@ -17,6 +17,7 @@ export class CheckoutOverviewPage extends BasePage {
   readonly subtotalLabel: Locator;
   readonly taxLabel: Locator;
   readonly totalLabel: Locator;
+  readonly itemPrices: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -25,6 +26,7 @@ export class CheckoutOverviewPage extends BasePage {
     this.subtotalLabel = page.getByTestId('subtotal-label');
     this.taxLabel = page.getByTestId('tax-label');
     this.totalLabel = page.getByTestId('total-label');
+    this.itemPrices = page.getByTestId('inventory-item-price');
   }
 
   async summary(): Promise<OrderSummary> {
@@ -33,6 +35,11 @@ export class CheckoutOverviewPage extends BasePage {
       tax: parseAmount(await this.taxLabel.textContent()),
       total: parseAmount(await this.totalLabel.textContent()),
     };
+  }
+
+  /** Harga tiap barang di ringkasan, mis. [29.99, 9.99]. */
+  async itemPriceValues(): Promise<number[]> {
+    return (await this.itemPrices.allTextContents()).map(parseAmount);
   }
 
   async finish(): Promise<void> {
