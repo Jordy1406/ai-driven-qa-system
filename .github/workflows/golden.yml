@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
+          # Tanpa cache: npm — runner self-hosted sudah punya ~/.npm lokal; restore cache 621 MB dari GitHub macet (2026-12-21).
       - run: npm ci
       - run: npx playwright install chromium
       - run: npm run typecheck
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
+          # Tanpa cache: npm — runner self-hosted sudah punya ~/.npm lokal; restore cache 621 MB dari GitHub macet (2026-12-21).
       - run: npm ci
       - run: npm run test:api:func
 
