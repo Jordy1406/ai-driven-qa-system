@@ -63,7 +63,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F2.2 Locator `CatalogScreen` diverifikasi lewat mobile-mcp / Appium Inspector, semua `TODO(Fase 2/3)` beres untuk Android — cek: audit (2026-12-21: page source Appium + uiautomator dump, `mobile/screens/`)
 - [x] F2.3 `npm run test:android` hijau di emulator — cek: exit 0 (2026-12-21: 2/2 lulus, exit 0)
 - [x] F2.4 Minimal 5 test native (katalog, detail, keranjang, login, checkout) — cek: audit menghitung `it(` di `specs/shared` + `specs/android` >= 5 (2026-12-21: 8 test di `mobile/specs/shared`, hijau 3x)
-- [ ] F2.5 Minimal 3 flow Maestro hijau di emulator — cek: audit menghitung file di `maestro/flows` >= 3
+- [x] F2.5 Minimal 3 flow Maestro hijau di emulator — cek: audit menghitung file di `maestro/flows` >= 3 (2026-12-21: 3/3 hijau di `mobile/maestro/flows`)
 - [ ] F2.6 (opsional) HP Android asli: `.env.android.real` diisi, `npm run test:android:real` hijau
 
 ## Fase 3 — iOS (Minggu 4, sebelum kelas)

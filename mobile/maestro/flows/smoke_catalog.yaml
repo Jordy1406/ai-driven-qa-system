@@ -1,7 +1,8 @@
 # Jalankan:
 #   Android: maestro --device emulator-5554 test -e APP_ID=com.saucelabs.mydemoapp.android mobile/maestro/flows/smoke_catalog.yaml
 #   iOS sim: maestro --device <UDID-simulator> test -e APP_ID=<bundle id> mobile/maestro/flows/smoke_catalog.yaml
-# TODO(Fase 2): cek teks/ID elemen dengan `maestro studio`, lalu sesuaikan.
+# Teks/ID dicek di emulator lewat `maestro hierarchy` (F2.5, My Demo App Android 2.3.0).
+# iOS: TODO(Fase 3) cek ulang teks/ID di simulator.
 appId: ${APP_ID}
 tags:
   - smoke
@@ -9,7 +10,11 @@ tags:
 - launchApp:
     clearState: true
 - assertVisible: 'Products'
+- assertVisible: 'Sauce Labs Backpack'
 - tapOn:
+    id: 'productIV'
     index: 0
-    id: 'Product Image'
-- assertVisible: 'Add To Cart'
+- assertVisible:
+    id: 'productTV'
+    text: 'Sauce Labs Backpack'
+- assertVisible: 'Add to cart'
