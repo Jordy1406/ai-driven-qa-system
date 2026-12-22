@@ -1,21 +1,38 @@
-import { androidId, pick } from './platform';
+import { androidId, iosVisible, pick } from './platform';
 
-/** Layar "My Cart". Android diverifikasi F2.2. */
+/** Layar "My Cart". Android diverifikasi F2.2, iOS F3.5. */
 export class CartScreen {
   get productTitles() {
-    return $$(pick(androidId('titleTV')));
+    // iOS: StaticText pertama yang tampil di tiap sel tabel (judul/harga/qty tidak punya id)
+    return $$(
+      pick(
+        androidId('titleTV'),
+        '-ios class chain:**/XCUIElementTypeTable/XCUIElementTypeCell/XCUIElementTypeStaticText[`visible == 1`][1]',
+      ),
+    );
   }
 
   get itemCount() {
-    return $(pick(androidId('itemsTV')));
+    return $(
+      pick(
+        androidId('itemsTV'),
+        iosVisible('type == "XCUIElementTypeStaticText" AND name ENDSWITH " Items"'),
+      ),
+    );
   }
 
   get totalPrice() {
-    return $(pick(androidId('totalPriceTV')));
+    // iOS: total = StaticText "$29.99" (tanpa spasi; harga item pakai spasi "$ 29.99")
+    return $(
+      pick(
+        androidId('totalPriceTV'),
+        iosVisible('type == "XCUIElementTypeStaticText" AND name MATCHES "^[$][0-9.,]+$"'),
+      ),
+    );
   }
 
   get checkoutButton() {
-    return $(pick('~Confirms products for checkout'));
+    return $(pick('~Confirms products for checkout', '~ProceedToCheckout'));
   }
 
   async waitUntilLoaded() {

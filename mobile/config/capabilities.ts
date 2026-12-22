@@ -61,6 +61,10 @@ export function buildCaps(platform: Platform, fallback: Device): WebdriverIO.Cap
     caps['appium:deviceName'] = required('IOS_DEVICE_NAME');
     caps['appium:app'] = abs(e.IOS_APP);
     caps['appium:bundleId'] = e.IOS_BUNDLE_ID;
+    // Locale tetap Inggris supaya label keyboard/dialog sama di semua mesin (mesin ini default Indonesia)
+    caps['appium:language'] = 'en';
+    caps['appium:locale'] = 'en_US';
+    caps['appium:connectHardwareKeyboard'] = true;
   } else {
     caps['appium:udid'] = required('UDID');
     caps['appium:xcodeOrgId'] = required('TEAM_ID');

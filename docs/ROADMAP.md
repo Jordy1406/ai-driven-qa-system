@@ -69,10 +69,10 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 ## Fase 3 — iOS (Minggu 4, sebelum kelas)
 
 - [x] F3.1 [MANUAL] Unduh build simulator ke `apps/ios/MyDemoApp.app` — cek: folder ada (2026-12-21: release 2.4.0 `SauceLabs-Demo-App.Simulator.zip`, diunduh Claude atas izin user)
-- [ ] F3.2 `.env.ios.virtual` sesuai simulator yang ada (`npm run devices`), `npm run test:ios:sim` hijau — cek: exit 0
+- [x] F3.2 `.env.ios.virtual` sesuai simulator yang ada (`npm run devices`), `npm run test:ios:sim` hijau — cek: exit 0 (2026-12-22: iPhone 16 Pro iOS 18.4, 6/6 spec file exit 0 3x; checkout + 2 login dilewati di simulator, lihat PROGRESS)
 - [ ] F3.3 [MANUAL] iPhone asli siap: Trust komputer, Developer Mode ON, Apple ID di Xcode, signing WebDriverAgent dengan Personal Team, percayai profil developer, app ter-install dari source — cek: `xcrun xctrace list devices` menampilkan iPhone
 - [ ] F3.4 `.env.ios.real` diisi (UDID, TEAM_ID, WDA_BUNDLE_ID, IOS_BUNDLE_ID), `npm run test:ios` hijau di iPhone — cek: exit 0
-- [ ] F3.5 Locator iOS di `CatalogScreen` diverifikasi, `TODO(Fase 2/3)` habis — cek: audit
+- [x] F3.5 Locator iOS di `CatalogScreen` diverifikasi, `TODO(Fase 2/3)` habis — cek: audit (simulator selesai 2026-12-22; layar pembayaran/review/selesai iOS belum teramati -> lengkapi di iPhone asli F3.4)
 - [ ] F3.6 Daftar pertanyaan untuk mentor di `docs/notes/pertanyaan-kelas.md` — cek: file ada (draf dibuat 2026-12-21, menunggu user mengubah - [ ] F3.6 Daftar pertanyaan untuk mentor di `docs/notes/pertanyaan-kelas.md` — cek: file ada menambah pertanyaan mobile)
 
 ## Fase 4 — Desktop macOS (Minggu 5)

@@ -31,3 +31,10 @@ Tambahkan satu bagian `##` per kejadian (audit F5.2 menghitung jumlah `##`). For
 - Yang AI lakukan (salah): hanya mengecek URL + judul halaman keranjang, tidak mengecek isi keranjang (AC5).
 - Kenapa salah: saat bug "Cancel mengosongkan keranjang" disimulasikan, CHK-05 tetap hijau (hijau palsu). CHK-09 menutup celah ini.
 - Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x; kasus "hijau palsu" pertama tercatat di `docs/error-book.md` 16 Des → dianggap ke-2 → **ditambahkan**: setiap test baru diuji mutasi).
+
+## Keyboard simulator iOS menutupi form (Xcode 27 headless)
+- Tanggal / fase: 2026-12-22, F3.5
+- Yang diminta: isi form checkout iOS di simulator.
+- Yang AI lakukan (salah): menebak keyboard bisa ditutup (Return, `mobile: hideKeyboard`, tap area kosong, scroll, Tab, backgroundApp, `connectHardwareKeyboard`) dan sempat mengetik ke field yang salah ("Bandunge40111jIndonesia").
+- Kenapa salah: Xcode 27 di mesin ini tidak punya Simulator.app, jadi toggle hardware keyboard tidak berlaku; app tidak resign first responder. Field Zip/Country dan tombol "To Payment" tertutup keyboard di iPhone 16 Pro.
+- Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x). Workaround: test yang butuh mengetik dilewati di simulator (`isIOSSimulator()`), verifikasi di iPhone asli.
