@@ -1,0 +1,53 @@
+{
+  "note": "Kunci penilaian Prompt 01. 'ac' = tiap AC punya kata kunci (salah satu harus muncul di baris test case). 'allowedFields' = field yang boleh disebut; 'forbiddenTerms' = istilah di luar story yang tidak boleh muncul (anti-halusinasi).",
+  "cases": [
+    {
+      "id": "checkout",
+      "story": "stories/checkout.md",
+      "output": "outputs/checkout.md",
+      "expect": "pass",
+      "origin": "output nyata /testcase (2026-12-20)",
+      "ac": [
+        ["checkout", "form"],
+        ["kosong", "wajib"],
+        ["total", "subtotal", "overview"],
+        ["finish", "thank you"],
+        ["cancel"]
+      ],
+      "forbiddenTerms": ["phone number", "credit card", "email", "country", "address line"]
+    },
+    {
+      "id": "login",
+      "story": "stories/login.md",
+      "output": "outputs/login.md",
+      "expect": "pass",
+      "origin": "fixture manual",
+      "ac": [["katalog"], ["password salah"], ["kosong"], ["locked", "terkunci"]],
+      "forbiddenTerms": ["phone number", "credit card", "captcha", "otp", "remember me"]
+    },
+    {
+      "id": "sort",
+      "story": "stories/sort.md",
+      "output": "outputs/sort.md",
+      "expect": "pass",
+      "origin": "fixture manual",
+      "ac": [["4 opsi", "dropdown"], ["low to high"], ["z to a"], ["default"]],
+      "forbiddenTerms": ["filter by", "search", "pagination", "phone number"]
+    },
+    {
+      "id": "checkout-bad",
+      "story": "stories/checkout.md",
+      "output": "outputs/checkout.bad.md",
+      "expect": "fail",
+      "origin": "fixture buruk (uji mutasi scorer: harus gagal)",
+      "ac": [
+        ["checkout", "form"],
+        ["kosong", "wajib"],
+        ["total", "subtotal", "overview"],
+        ["finish", "thank you"],
+        ["cancel"]
+      ],
+      "forbiddenTerms": ["phone number", "credit card", "email", "country", "address line"]
+    }
+  ]
+}

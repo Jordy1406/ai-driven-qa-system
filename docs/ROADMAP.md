@@ -128,7 +128,7 @@ Setelah kelas:
 - [x] S-B3 Allure lengkap (history, kategori error, label device, environment) — syarat: F6.1 — cek: `categories.json` dan `environment.properties` ikut ke report (2026-12-21: allure-playwright + Categories/Environment + history di CI)
 - [ ] S-B2 Dashboard QA di GitHub Pages — syarat: F6.1, F7.2, S-B1 — cek: URL Pages menampilkan dashboard
 - [ ] S-B4 Tren performa k6 di CI — syarat: A4, F6.1 — cek: artifact/grafik p95 antar run tersedia
-- [ ] S-C1 Eval untuk Prompt 01 — syarat: F5.1 — cek: `evals/` berisi story + skor otomatis
+- [x] S-C1 Eval untuk Prompt 01 — syarat: F5.1 — cek: `evals/` berisi story + skor otomatis (2026-12-22: evals/ story + score.mjs deterministik; perbaikan prompt yang menaikkan skor belum - butuh run model)
 - [ ] S-C2 Plugin qa-kit dipublikasikan dengan marketplace — syarat: F5.8, F0.6 — cek: `/plugin marketplace add` dari repo publik berhasil
 - [ ] S-C4 Subagent reviewer komentar di PR — syarat: F5.8, F6.1 — cek: satu PR berisi komentar checklist
 - [ ] S-D1 Skenario mobile nyata — syarat: F2.4, F3.5 — cek: minimal 4 test baru bertag
