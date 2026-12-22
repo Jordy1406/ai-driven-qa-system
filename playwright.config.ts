@@ -25,7 +25,7 @@ export default defineConfig({
     [
       'allure-playwright',
       {
-        resultsDir: 'allure-results',
+        resultsDir: process.env.ALLURE_RESULTS_DIR || 'allure-results',
         environmentInfo: {
           platform: 'web',
           device: 'Desktop Chrome (Playwright Chromium)',

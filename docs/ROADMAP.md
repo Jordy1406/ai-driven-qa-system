@@ -115,7 +115,7 @@ Langkah detail tiap item: `docs/PLAYBOOK.md` bagian `### S-...`.
 
 Sebelum kelas (Minggu 4, 8 item, sekitar 17 jam):
 - [x] S-B1 Log metrik AI di `docs/ai-metrics.md` (dicatat sejak F1.4, rekap 9 Jan) — syarat: F1.4 — cek: file berisi minimal 5 baris data (2026-12-21: 5 baris, terus dicatat; rekap 9 Jan)
-- [ ] S-A1 `npm run demo`: smoke web + API + Android paralel lalu Allure terbuka — syarat: F1.1, A1, A2, F2.3 — cek: script `demo` ada di package.json dan jalan hijau
+- [x] S-A1 `npm run demo`: smoke web + API + Android paralel lalu Allure terbuka — syarat: F1.1, A1, A2, F2.3 — cek: script `demo` ada di package.json dan jalan hijau (2026-12-22: scripts/demo.sh, hijau 2x, ~41 s)
 - [ ] S-A2 Naskah demo "requirement ke bug dalam 5 menit" di `docs/showcase/demo-alur-ai.md`, dilatih 2x dengan waktu tercatat — syarat: F5.1, F5.5, F5.6 — cek: file ada, waktu ≤ 7 menit
 - [x] S-A3 Demo self-healing locator di `docs/showcase/demo-self-healing.md` — syarat: F5.7 — cek: file ada (dilatih 2026-12-20: `docs/showcase/demo-self-healing.md`)
 - [ ] S-C3 Hook demo dirapikan (lint, test terkait, tolak baca rahasia) — syarat: F5.8 — cek: hook terdaftar dan terbukti jalan

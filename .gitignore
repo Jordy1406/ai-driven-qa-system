@@ -15,3 +15,6 @@ allure-report/
 # Lighthouse CI (S-D4)
 reports/lighthouse/
 .lighthouseci/
+
+# S-A1
+demo-logs/
