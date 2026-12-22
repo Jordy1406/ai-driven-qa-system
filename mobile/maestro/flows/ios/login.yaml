@@ -1,0 +1,20 @@
+# iOS: login dengan akun demo bob (ketuk namanya di daftar, tanpa keyboard) -> kembali ke katalog.
+# iOS 2.4.0 tidak punya user terkunci, jadi tidak ada cek error seperti flow Android.
+# Jalankan: maestro --device <UDID simulator> test -e APP_ID=com.saucelabs.mydemo.app.ios mobile/maestro/flows/ios/login.yaml
+appId: ${APP_ID}
+tags:
+  - regression
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: 'More-tab-item'
+- tapOn:
+    id: 'LogOut-menu-item'
+- assertVisible: 'Select a username from the list below'
+- tapOn: 'bob@example.com'
+- tapOn:
+    text: 'Login'
+    index: 1
+- assertNotVisible: 'Select a username from the list below'
+- assertVisible: 'Sauce Labs Backpack - Black'
