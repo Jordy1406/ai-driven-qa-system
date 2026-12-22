@@ -64,8 +64,28 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
       - run: k6 version
-      - run: k6 run -e PROFILE=smoke -e P95=1500 perf/tests/booking.test.js
+      # S-B4: simpan ringkasan k6 tiap run; threshold tetap memerahkan job (langkah tren jalan walau k6 gagal).
+      - run: k6 run -e PROFILE=smoke -e P95=1500 --summary-export=perf/reports/summary.json perf/tests/booking.test.js
+      - name: Tren p95 k6
+        if: ${{ !cancelled() }}
+        run: node scripts/k6-trend.mjs
+        env:
+          K6_HISTORY_DIR: ${{ runner.tool_cache }}/../k6-history
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: k6-trend
+          path: |
+            perf/reports/k6-trend.md
+            perf/reports/k6-trend.html
+            perf/reports/k6-history.json
+            perf/reports/summary.json
+          if-no-files-found: ignore
 
   # S-D4: Lighthouse CI ke halaman login SauceDemo (1 run, budget di lighthouserc.cjs).
   lighthouse:
