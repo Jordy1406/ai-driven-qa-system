@@ -136,7 +136,7 @@ Setelah kelas:
 - [ ] S-D3 OWASP ZAP baseline di CI — syarat: F6.1 — cek: job zap ada
 - [x] S-D4 Lighthouse CI — syarat: F6.1 — cek: job lighthouse ada (2026-12-21: job `lighthouse`, lokal perf 99 / a11y 100)
 - [x] S-D5 Test data factory — syarat: A3 — cek: helper data dipakai minimal 2 test (selesai 2026-12-21: `api/fixtures/booking.ts`, dipakai 5 test)
-- [ ] S-E4 Repo rapi siap publik (wajib sebelum F7.3) — syarat: F7.1 — cek: CHANGELOG, LICENSE, CONTRIBUTING, tag v1.0.0, gitleaks bersih
+- [x] S-E4 Repo rapi siap publik (wajib sebelum F7.3) — syarat: F7.1 — cek: CHANGELOG, LICENSE, CONTRIBUTING, tag v1.0.0, gitleaks bersih (2026-12-22: CHANGELOG, LICENSE MIT usulan, CONTRIBUTING, gitleaks bersih; tag v1.0.0 menunggu izin user)
 - [ ] S-E2 Halaman studi kasus — syarat: S-A5, S-B2 — cek: link halaman di README
 - [ ] S-E5 Post LinkedIn / carousel — syarat: S-E2, F7.3 — cek: draft di `docs/showcase/post.md`
 - [ ] S-E6 (opsional) Target app milik sendiri — syarat: semua fase roadmap

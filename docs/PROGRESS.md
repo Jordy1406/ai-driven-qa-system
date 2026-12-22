@@ -111,3 +111,4 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 - Verifikasi sesi utama (2026-12-22): setelah 3b17d4b → `npm run test:ios:sim` exit 0 (6/6 spec, 1m57s) dan Maestro iOS 3/3 flow passed (34s) di simulator iPhone 16 Pro; simulator dimatikan.
 - 2026-12-22 S-A1: npm run demo (web smoke + api func + k6 smoke + android) hijau 2x, ~41 s; hasil Allure digabung; bukti docs/showcase/demo-alur-ai.md
 - 2026-12-22 F6.4: latihan debug lokal (locator checkout dirusak di branch drill/f6-4, ditelusur dari error + error-context, diperbaiki, 2 passed); catatan docs/examples/debug-drill.md
+- 2026-12-22 S-E4: CHANGELOG, LICENSE (MIT, usulan - user konfirmasi), CONTRIBUTING; gitleaks detect --redact 62 commit bersih; tag v1.0.0 belum dibuat (butuh izin); catatan: docs/MATERI-KELAS.md & docs/notes/pertanyaan-kelas.md = materi kelas, user putuskan tetap/dikeluarkan sebelum publik
