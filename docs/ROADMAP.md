@@ -97,7 +97,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F6.1 Push ke GitHub, job `web`, `api-func`, `api-k6` hijau — cek: `gh run list` (kalau gh ada) atau tab Actions (selesai 2026-12-21: golden 32s, api-func 29s, api-k6 42s — self-hosted)
 - [ ] F6.2 [MANUAL] Isi Settings > Variables `ANDROID_APP_URL`, `IOS_APP_URL`; Secrets `DISCORD_WEBHOOK` (opsional)
 - [ ] F6.3 Jalankan workflow manual, job `android` dan `ios` hijau
-- [ ] F6.4 Latihan debug: rusak 1 locator di branch, telusuri dari report/trace, perbaiki, catat di `docs/examples/debug-drill.md` — cek: file ada
+- [x] F6.4 Latihan debug: rusak 1 locator di branch, telusuri dari report/trace, perbaiki, catat di `docs/examples/debug-drill.md` — cek: file ada (2026-12-22: lokal tanpa push, docs/examples/debug-drill.md)
 
 ## Fase 7 — Rapikan & portfolio (Minggu 8)
 
