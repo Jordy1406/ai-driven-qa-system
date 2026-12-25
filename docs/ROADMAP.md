@@ -77,8 +77,8 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 
 ## Fase 4 — Desktop macOS (Minggu 5)
 
-- [ ] F4.1 [MANUAL] Izin Accessibility untuk Terminal/VS Code + `automationmodetool enable-automation-mode-without-authentication` — cek: `test:mac` tidak gagal karena izin
-- [ ] F4.2 Locator `CalculatorScreen` diverifikasi, `npm run test:mac` hijau — cek: exit 0
+- [x] F4.1 [MANUAL] Izin Accessibility untuk Terminal/VS Code + `automationmodetool enable-automation-mode-without-authentication` — cek: `test:mac` tidak gagal karena izin (2026-12-25: sesi Mac2 jalan tanpa sudo; izin Accessibility sudah ada, automationmodetool tetap disabled tapi tidak memblokir)
+- [x] F4.2 Locator `CalculatorScreen` diverifikasi, `npm run test:mac` hijau — cek: exit 0 (2026-12-25: locator ~identifier, 3 test hijau 2x, mutasi merah)
 - [ ] F4.3 Minimal 3 test mac (Calculator + TextEdit lewat `.env.mac` atau config kedua) — cek: audit menghitung `it(` di `specs/mac` >= 3
 
 ## Fase 5 — Alur AI end-to-end + materi kelas (Minggu 6)
