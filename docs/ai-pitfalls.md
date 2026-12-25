@@ -39,3 +39,10 @@ Tambahkan satu bagian `##` per kejadian (audit F5.2 menghitung jumlah `##`). For
 - Kenapa salah: Xcode 27 di mesin ini tidak punya Simulator.app, jadi toggle hardware keyboard tidak berlaku; app tidak resign first responder. Field Zip/Country dan tombol "To Payment" tertutup keyboard di iPhone 16 Pro.
 - Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x). Workaround: test yang butuh mengetik dilewati di simulator (`isIOSSimulator()`), verifikasi di iPhone asli.
 - Update 2026-12-22 (1 percobaan Maestro): `inputText` + `hideKeyboard` Maestro berhasil mengisi Full Name/Address/City/Zip/Country walau tertutup keyboard, tapi field Zip memakai keyboard angka tanpa Return -> `hideKeyboard` tidak menutupnya dan `tapOn 'To Payment'` tetap kena keyboard. Belum dicoba: tap di area kosong/judul setelah angka, atau `scroll`. Belum dipakai di wdio.
+
+## Cek proses emulator memberi positif palsu (`pgrep -f`)
+- Tanggal / fase: 2026-12-25, F6.3
+- Yang diminta: job iOS hanya boleh mulai kalau emulator Android sudah mati.
+- Yang AI lakukan (salah): `pgrep -f qemu-system`, yang mencocokkan seluruh command line semua proses, termasuk shell polling AI sendiri.
+- Kenapa salah: job iOS merah (run 51789131886) padahal tidak ada qemu yang hidup. Perbaikan: `pgrep '^qemu-system'` (nama proses saja).
+- Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x).

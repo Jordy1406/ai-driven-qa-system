@@ -49,6 +49,7 @@ Persiapan: nyalakan emulator lebih dulu (cold boot pernah membuat sesi pertama g
 ## Jangan diklaim
 
 - iPhone asli belum hijau (F3.4); iOS baru terbukti di simulator, dan checkout iOS dilewati.
+- Jadwal mingguan job mobile belum pernah jalan (aktif setelah merge ke main).
 - Aturan FAIL ZAP dan threshold k6 di server publik adalah keputusan latihan, bukan SLA produk.
 
 ## Bagian user (belum dilakukan)
