@@ -4,9 +4,9 @@
 # Pakai: bash scripts/zap-baseline.sh   (target dari BASE_URL, default SauceDemo)
 # Hasil: reports/zap/ (di-gitignore). Ringkasan ikut ke $GITHUB_STEP_SUMMARY kalau ada.
 #
-# Kebijakan exit: WARN tidak memerahkan job (-I). Yang memerahkan: aturan berlevel FAIL
-# (exit 1) atau scan gagal jalan / laporan tidak terbentuk. Belum ada rules file
-# (security/zap-rules.tsv), jadi saat ini tidak ada aturan FAIL; memilih aturan FAIL = keputusan QA.
+# Exit code script: 0 = bersih atau hanya WARN (-I); 1 = ada aturan FAIL yang terpicu;
+# 3 = scan gagal jalan / target error / laporan tidak terbentuk. (Kode 2 = "hanya WARN" milik
+# zap-baseline.py tidak muncul karena -I.) Aturan FAIL ada di security/zap-rules.tsv.
 set -euo pipefail
 
 TARGET="${BASE_URL:-https://www.saucedemo.com}"
@@ -15,19 +15,17 @@ IMAGE="${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50
 OUT="$PWD/reports/zap"
 rm -rf "$OUT" && mkdir -p "$OUT"
 
-# Rules file opsional (format zap-baseline: <id><TAB>IGNORE|WARN|FAIL<TAB>catatan). Belum ada = semua WARN.
+# Format rules: <id><TAB>IGNORE|WARN|FAIL<TAB>catatan. Aturan yang tidak dicantumkan = WARN.
+# File rules hilang = gagal (exit 3), supaya gerbang tidak hilang diam-diam.
 RULES="${ZAP_RULES:-security/zap-rules.tsv}"
-rules_arg=()
-if [ -f "$RULES" ]; then
-  cp "$RULES" "$OUT/rules.tsv"
-  rules_arg=(-c rules.tsv)
-fi
+if [ ! -f "$RULES" ]; then echo "File rules ZAP tidak ada: $RULES" >&2; exit 3; fi
+cp "$RULES" "$OUT/rules.tsv"
 
 rc=0
 # -m 1: spider 1 menit; -T 5: batas tunggu ZAP/passive scan; -z -silent: tanpa update add-on saat jalan.
 docker run --rm --memory=2g -v "$OUT:/zap/wrk:rw" "$IMAGE" \
   zap-baseline.py -t "$TARGET" -m 1 -T 5 -I -z "-silent" \
-  -r report.html -w report.md -J report.json ${rules_arg[@]+"${rules_arg[@]}"} 2>&1 | tee "$OUT/console.log" || rc=$?
+  -r report.html -w report.md -J report.json -c rules.tsv 2>&1 | tee "$OUT/console.log" || rc=$?
 
 totals=$(grep -E '^FAIL-NEW: ' "$OUT/console.log" | tail -1 || true)
 {
