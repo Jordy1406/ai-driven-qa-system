@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import Ajv from 'ajv';
 import spec from './contracts/petstore.openapi.json';
+import { getWithRetry } from './get-with-retry';
 
 // S-D2 Contract test: response LIVE divalidasi terhadap schema dari spec OpenAPI (snapshot di
 // api/contracts/petstore.openapi.json), bukan schema yang ditulis ulang manual.
@@ -17,8 +18,11 @@ const schemaOf = (path: '/pet/findByStatus' | '/pet/{petId}') =>
   });
 
 test.describe('Petstore contract (OpenAPI)', () => {
+  // Ruang untuk retry 5xx (dua GET x 3 percobaan); default 30 s tidak cukup.
+  test.describe.configure({ timeout: 90_000 });
+
   test('GET /pet/findByStatus sesuai schema spec', { tag: '@regression' }, async ({ request }) => {
-    const res = await request.get(`${BASE}/pet/findByStatus`, {
+    const res = await getWithRetry(request, `${BASE}/pet/findByStatus`, {
       params: { status: 'available' },
       headers: { Accept: 'application/json' },
     });
@@ -32,14 +36,17 @@ test.describe('Petstore contract (OpenAPI)', () => {
 
   test('GET /pet/{petId} sesuai schema spec', { tag: '@regression' }, async ({ request }) => {
     // petId diambil dari data server, bukan dikarang.
-    const list = await request.get(`${BASE}/pet/findByStatus`, {
+    const list = await getWithRetry(request, `${BASE}/pet/findByStatus`, {
       params: { status: 'available' },
       headers: { Accept: 'application/json' },
     });
+    expect(list.status()).toBe(200);
     const [first] = await list.json();
     expect(first?.id, 'tidak ada pet untuk dicek').toBeDefined();
 
-    const res = await request.get(`${BASE}/pet/${first.id}`, { headers: { Accept: 'application/json' } });
+    const res = await getWithRetry(request, `${BASE}/pet/${first.id}`, {
+      headers: { Accept: 'application/json' },
+    });
     expect(res.status()).toBe(200);
     const validate = schemaOf('/pet/{petId}');
     expect(validate(await res.json()), ajv.errorsText(validate.errors)).toBe(true);

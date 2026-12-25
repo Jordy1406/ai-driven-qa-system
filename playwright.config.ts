@@ -42,7 +42,8 @@ export default defineConfig({
           },
           {
             name: 'Environment',
-            messageRegex: '[\\s\\S]*(ECONNREFUSED|ENOTFOUND|ETIMEDOUT|net::ERR_|Received: 5\\d\\d)[\\s\\S]*',
+            messageRegex:
+              '[\\s\\S]*(ECONNREFUSED|ENOTFOUND|ETIMEDOUT|net::ERR_|Environment: |Received: 5\\d\\d)[\\s\\S]*',
           },
           { name: 'Data', messageRegex: '[\\s\\S]*(Received: 40[134]|Unknown checkout data)[\\s\\S]*' },
           { name: 'Timing', messageRegex: '[\\s\\S]*(Timeout \\d+ms exceeded|timed out)[\\s\\S]*' },
@@ -83,7 +84,15 @@ export default defineConfig({
       name: 'api',
       testDir: './api',
       testMatch: /.*\.api\.spec\.ts/,
+      testIgnore: /.*\.contract\.api\.spec\.ts/,
       use: { baseURL: process.env.API_BASE_URL || 'https://restful-booker.herokuapp.com' },
+    },
+    {
+      // Contract test (S-D2) terhadap Petstore publik: project & job CI sendiri, supaya outage
+      // Petstore tidak memerahkan API fungsional Restful Booker.
+      name: 'api-contract',
+      testDir: './api',
+      testMatch: /.*\.contract\.api\.spec\.ts/,
     },
   ],
 });
