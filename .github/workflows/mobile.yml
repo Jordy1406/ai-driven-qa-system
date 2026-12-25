@@ -115,23 +115,28 @@ jobs:
           mv "$app" apps/ios/MyDemoApp.app
       - run: npm ci
         working-directory: mobile
-      # Urutan pilihan: iPhone 16 Pro iOS 18.4 (terverifikasi lokal) -> iPhone 16 Pro lain -> iPhone terbaru.
+      # Simulator khusus CI (dibuat sekali) supaya tidak terganggu dialog sistem di simulator harian,
+      # mis. "Apple Account Verification". Default: iPhone 16 Pro, iOS 18.4 (terverifikasi lokal).
       - name: Pilih simulator
         run: |
-          xcrun simctl list devices available -j | node -e '
-            const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
-            const list = Object.entries(devices).flatMap(([runtime, ds]) => {
-              const version = runtime.match(/SimRuntime\.iOS-(\d+)-(\d+)$/);
-              return version ? ds.filter((d) => d.name.startsWith("iPhone"))
-                .map((d) => ({ ...d, version: `${version[1]}.${version[2]}` })) : [];
-            });
-            list.sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
-            const pick = list.find((d) => d.name === "iPhone 16 Pro" && d.version === "18.4")
-              ?? list.find((d) => d.name === "iPhone 16 Pro") ?? list[0];
-            if (!pick) { console.error("Tidak ada simulator iPhone."); process.exit(1); }
-            console.error(`Simulator: ${pick.name} iOS ${pick.version} (${pick.state})`);
-            console.log(`IOS_DEVICE_NAME=${pick.name}`);
-            console.log(`IOS_VERSION=${pick.version}`);
+          node -e '
+            const { execFileSync } = require("child_process");
+            const simctl = (...args) => execFileSync("xcrun", ["simctl", ...args], { encoding: "utf8" });
+            const { runtimes, devices } = JSON.parse(simctl("list", "-j"));
+            const ios = runtimes
+              .filter((r) => r.isAvailable && r.identifier.includes("SimRuntime.iOS-"))
+              .sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+            const runtime = ios.find((r) => r.version.startsWith("18.4")) ?? ios[0];
+            const iphones = runtime?.supportedDeviceTypes.filter((t) => t.productFamily === "iPhone") ?? [];
+            const type = iphones.find((t) => t.name === "iPhone 16 Pro") ?? iphones.at(-1);
+            if (!type) { console.error("Tidak ada runtime iOS atau tipe iPhone."); process.exit(1); }
+            const name = `QA-CI ${type.name}`;
+            const exists = (devices[runtime.identifier] ?? []).some((d) => d.name === name && d.isAvailable);
+            if (!exists) simctl("create", name, type.identifier, runtime.identifier);
+            const version = runtime.version.split(".").slice(0, 2).join(".");
+            console.error(`Simulator: ${name} iOS ${version}${exists ? "" : " (baru dibuat)"}`);
+            console.log(`IOS_DEVICE_NAME=${name}`);
+            console.log(`IOS_VERSION=${version}`);
           ' >> "$GITHUB_ENV"
       - name: Test iOS
         shell: bash
