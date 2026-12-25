@@ -24,3 +24,21 @@ Kalau Pages tidak ter-build karena akun masih billing-locked, itu di luar repo: 
 - Run kedua: trend history 2 titik; file lain di `gh-pages` tetap ada setelah publish.
 - Folder tanpa `index.html` -> exit 1; remote salah -> exit 128.
 - Belum diverifikasi: job di GitHub Actions dan tampilan di URL Pages.
+
+## Lihat situs secara lokal (tanpa GitHub)
+
+```bash
+npm run test:web            # hasil test -> allure-results/
+npm run report:pages:local  # bangun situs + sajikan di http://127.0.0.1:8088/allure/ (Ctrl-C berhenti)
+```
+
+- `scripts/pages-local.sh` menjalankan `allure-report.sh`, lalu `publish-gh-pages.sh` ke bare repo lokal
+  `reports/pages-local/remote.git`, lalu mengekstrak branch `gh-pages` ke `reports/pages-local/site/`.
+  `SERVE=0` = hanya bangun; `PORT=...` ganti port. Tidak ada push ke GitHub.
+- Buka lewat server, bukan klik ganda `index.html` (Allure memuat data lewat HTTP).
+- `allure-results/` tidak dibersihkan otomatis; hapus sebelum test kalau mau report satu run saja.
+- Trend bertambah satu titik tiap kali report dibuat, jadi jalankan sekali per run test.
+
+Bukti 2026-12-25: golden 22 passed 1 skipped 2x; `/allure/index.html` 200; `history-trend.json` 7 titik
+(2 run terbaru + history lama); tanpa `allure-results/` script gagal (exit 1).
+F7.2 belum dicentang: butuh Pages asli.

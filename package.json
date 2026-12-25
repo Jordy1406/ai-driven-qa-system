@@ -23,6 +23,7 @@
     "test:api:trend": "node scripts/k6-trend.mjs",
     "test:api:func": "playwright test --project=api",
     "test:api:contract": "playwright test --project=api-contract",
+    "report:pages:local": "bash scripts/pages-local.sh",
     "demo": "bash scripts/demo.sh",
     "test:android": "cd mobile && npx wdio run wdio.android.conf.ts",
     "test:android:real": "cd mobile && DEVICE=real npx wdio run wdio.android.conf.ts",

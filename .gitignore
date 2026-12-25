@@ -21,3 +21,4 @@ demo-logs/
 
 # OWASP ZAP baseline (S-D3)
 reports/zap/
+reports/pages-local/
