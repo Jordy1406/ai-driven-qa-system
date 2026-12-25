@@ -70,9 +70,12 @@ jobs:
         if: ${{ always() && env.KILL_EMU == '1' }}
         run: |
           for serial in $(adb devices | awk '/^emulator-/ {print $1}'); do adb -s "$serial" emu kill || true; done
+          # Tunggu proses qemu benar-benar hilang sebelum job iOS boleh mulai.
+          for _ in $(seq 60); do pgrep -f qemu-system >/dev/null || exit 0; sleep 2; done
+          echo "Proses emulator (qemu) masih hidup setelah 2 menit."; exit 1
 
   ios:
-    # Setelah android selesai (RAM 8 GB: emulator dan simulator tidak boleh bersamaan).
+    # Bertahap: setelah android selesai, walau android gagal (RAM 8 GB: emulator dan simulator tidak boleh bersamaan).
     needs: android
     if: >-
       !cancelled() && (github.event_name != 'pull_request' ||
@@ -85,6 +88,9 @@ jobs:
       CI: 'true'
       IOS_APP_URL: ${{ vars.IOS_APP_URL }}
     steps:
+      - name: Pastikan emulator Android sudah mati
+        run: |
+          if pgrep -f qemu-system >/dev/null; then echo "Emulator Android masih menyala (RAM 8 GB)."; exit 1; fi
       - uses: actions/checkout@v7
       - name: Siapkan toolchain
         run: |
@@ -126,8 +132,6 @@ jobs:
             console.error(`Simulator: ${pick.name} iOS ${pick.version} (${pick.state})`);
             console.log(`IOS_DEVICE_NAME=${pick.name}`);
             console.log(`IOS_VERSION=${pick.version}`);
-            console.log(`SIM_UDID=${pick.udid}`);
-            console.log(`SHUTDOWN_SIM=${pick.state === "Booted" ? 0 : 1}`);
           ' >> "$GITHUB_ENV"
       - name: Test iOS
         shell: bash
@@ -142,5 +146,5 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Matikan simulator
-        if: ${{ always() && env.SHUTDOWN_SIM == '1' }}
-        run: xcrun simctl shutdown "$SIM_UDID" || true
+        if: ${{ always() }}
+        run: xcrun simctl shutdown all || true
