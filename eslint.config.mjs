@@ -14,6 +14,7 @@ export default tseslint.config(
       '.features-gen/**',
       'playwright/.auth/**',
       'perf/reports/**',
+      'reports/**',
     ],
   },
   js.configs.recommended,
