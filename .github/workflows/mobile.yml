@@ -1,0 +1,146 @@
+# F6.3: test native Android (emulator) + iOS (simulator) di runner self-hosted (Mac).
+# Jalan: mingguan (Senin 08:00 WIB), manual, atau PR yang berlabel `run-mobile`.
+# Catatan: `schedule` dan `workflow_dispatch` baru aktif setelah file ini ada di branch main.
+name: mobile
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    # Self-hosted runner = Mac pribadi: PR fork tidak boleh jalan. PR biasa tanpa label juga tidak.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'run-mobile') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'run-mobile'))
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+      ANDROID_APP_URL: ${{ vars.ANDROID_APP_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      # Pakai Node + Appium + driver yang sudah terpasang di Mac runner (sama dengan lokal, tanpa update versi).
+      - name: Siapkan toolchain
+        run: |
+          . "$HOME/.nvm/nvm.sh"
+          bin="$(dirname "$(nvm which "$(cat .nvmrc)")")"
+          sdk="$HOME/Library/Android/sdk"
+          echo "$bin" >> "$GITHUB_PATH"
+          echo "$sdk/platform-tools" >> "$GITHUB_PATH"
+          echo "$sdk/emulator" >> "$GITHUB_PATH"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+      - name: Cek versi
+        run: |
+          node -v
+          appium --version
+          appium driver list --installed
+      - name: Unduh app
+        run: |
+          [ -n "$ANDROID_APP_URL" ] || { echo "Variable ANDROID_APP_URL belum diisi."; exit 1; }
+          mkdir -p apps/android
+          curl -fL --retry 3 -o apps/android/mydemoapp.apk "$ANDROID_APP_URL"
+      - run: npm ci
+        working-directory: mobile
+      # Emulator yang sudah menyala sebelum job (dipakai manusia) tidak boleh dimatikan.
+      - name: Catat emulator yang sudah menyala
+        run: |
+          if adb devices | grep -q '^emulator-'; then echo "KILL_EMU=0"; else echo "KILL_EMU=1"; fi >> "$GITHUB_ENV"
+      - name: Test Android
+        shell: bash
+        run: npm run test:android 2>&1 | tee "$RUNNER_TEMP/android.log"
+      - name: Ringkasan
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo '### Android (emulator)'
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/android.log" 2>/dev/null || echo 'Tidak ada log test.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Matikan emulator
+        if: ${{ always() && env.KILL_EMU == '1' }}
+        run: |
+          for serial in $(adb devices | awk '/^emulator-/ {print $1}'); do adb -s "$serial" emu kill || true; done
+
+  ios:
+    # Setelah android selesai (RAM 8 GB: emulator dan simulator tidak boleh bersamaan).
+    needs: android
+    if: >-
+      !cancelled() && (github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'run-mobile') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'run-mobile')))
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      IOS_APP_URL: ${{ vars.IOS_APP_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Siapkan toolchain
+        run: |
+          . "$HOME/.nvm/nvm.sh"
+          dirname "$(nvm which "$(cat .nvmrc)")" >> "$GITHUB_PATH"
+      - name: Cek versi
+        run: |
+          node -v
+          appium --version
+          appium driver list --installed
+          xcodebuild -version
+      - name: Unduh app
+        run: |
+          [ -n "$IOS_APP_URL" ] || { echo "Variable IOS_APP_URL belum diisi."; exit 1; }
+          tmp="$(mktemp -d "$RUNNER_TEMP/iosapp.XXXXXX")"
+          curl -fL --retry 3 -o "$tmp/app.zip" "$IOS_APP_URL"
+          ditto -x -k "$tmp/app.zip" "$tmp/unzip"
+          app="$(find "$tmp/unzip" -maxdepth 3 -type d -name '*.app' -not -path '*/__MACOSX/*' | head -n 1)"
+          [ -n "$app" ] || { echo "Tidak ada .app di dalam zip."; exit 1; }
+          mkdir -p apps/ios
+          rm -rf apps/ios/MyDemoApp.app
+          mv "$app" apps/ios/MyDemoApp.app
+      - run: npm ci
+        working-directory: mobile
+      # Urutan pilihan: iPhone 16 Pro iOS 18.4 (terverifikasi lokal) -> iPhone 16 Pro lain -> iPhone terbaru.
+      - name: Pilih simulator
+        run: |
+          xcrun simctl list devices available -j | node -e '
+            const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            const list = Object.entries(devices).flatMap(([runtime, ds]) => {
+              const version = runtime.match(/SimRuntime\.iOS-(\d+)-(\d+)$/);
+              return version ? ds.filter((d) => d.name.startsWith("iPhone"))
+                .map((d) => ({ ...d, version: `${version[1]}.${version[2]}` })) : [];
+            });
+            list.sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+            const pick = list.find((d) => d.name === "iPhone 16 Pro" && d.version === "18.4")
+              ?? list.find((d) => d.name === "iPhone 16 Pro") ?? list[0];
+            if (!pick) { console.error("Tidak ada simulator iPhone."); process.exit(1); }
+            console.error(`Simulator: ${pick.name} iOS ${pick.version} (${pick.state})`);
+            console.log(`IOS_DEVICE_NAME=${pick.name}`);
+            console.log(`IOS_VERSION=${pick.version}`);
+            console.log(`SIM_UDID=${pick.udid}`);
+            console.log(`SHUTDOWN_SIM=${pick.state === "Booted" ? 0 : 1}`);
+          ' >> "$GITHUB_ENV"
+      - name: Test iOS
+        shell: bash
+        run: npm run test:ios:sim 2>&1 | tee "$RUNNER_TEMP/ios.log"
+      - name: Ringkasan
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "### iOS (simulator ${IOS_DEVICE_NAME:-?} ${IOS_VERSION:-?})"
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/ios.log" 2>/dev/null || echo 'Tidak ada log test.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Matikan simulator
+        if: ${{ always() && env.SHUTDOWN_SIM == '1' }}
+        run: xcrun simctl shutdown "$SIM_UDID" || true
