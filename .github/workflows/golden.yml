@@ -103,3 +103,20 @@ jobs:
         run: |
           export CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
           npx lhci autorun --config=lighthouserc.cjs
+
+  # S-D3: OWASP ZAP baseline = spider 1 menit + PASSIVE scan saja (tanpa active scan/attack).
+  # WARN tidak memerahkan job; FAIL / scan gagal jalan memerahkan (kebijakan di scripts/zap-baseline.sh).
+  # Tanpa upload artifact (kuota penuh): ringkasan ke step summary, report HTML di workspace runner.
+  # Butuh Docker Desktop menyala di Mac runner.
+  zap:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 15
+    env:
+      BASE_URL: https://www.saucedemo.com
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cek Docker
+        run: docker info --format '{{.ServerVersion}}' || { echo "Docker Desktop di runner belum jalan."; exit 1; }
+      - name: ZAP baseline (pasif)
+        run: bash scripts/zap-baseline.sh
