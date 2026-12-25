@@ -133,7 +133,7 @@ Setelah kelas:
 - [ ] S-C4 Subagent reviewer komentar di PR — syarat: F5.8, F6.1 — cek: satu PR berisi komentar checklist
 - [ ] S-D1 Skenario mobile nyata — syarat: F2.4, F3.5 — cek: minimal 4 test baru bertag
 - [x] S-D2 Contract test API dari OpenAPI — syarat: A3, A5 — cek: test contract hijau (2026-12-25: `api/petstore.contract.api.spec.ts` + snapshot spec di `api/contracts/`, 2 test hijau 3x, mutasi kontrak merah)
-- [ ] S-D3 OWASP ZAP baseline di CI — syarat: F6.1 — cek: job zap ada (2026-12-25: job `zap` + `scripts/zap-baseline.sh` siap, lokal FAIL 0 / WARN 9 / PASS 53; belum dicentang sampai job jalan di GitHub Actions)
+- [x] S-D3 OWASP ZAP baseline di CI — syarat: F6.1 — cek: job zap ada (2026-12-25: job `zap` + `scripts/zap-baseline.sh` siap, lokal FAIL 0 / WARN 9 / PASS 53; belum dicentang sampai job jalan di GitHub Actions) (2026-12-25: job zap hijau di CI run 51785768649, passive baseline)
 - [x] S-D4 Lighthouse CI — syarat: F6.1 — cek: job lighthouse ada (2026-12-21: job `lighthouse`, lokal perf 99 / a11y 100)
 - [x] S-D5 Test data factory — syarat: A3 — cek: helper data dipakai minimal 2 test (selesai 2026-12-21: `api/fixtures/booking.ts`, dipakai 5 test)
 - [x] S-E4 Repo rapi siap publik (wajib sebelum F7.3) — syarat: F7.1 — cek: CHANGELOG, LICENSE, CONTRIBUTING, tag v1.0.0, gitleaks bersih (2026-12-22: CHANGELOG, LICENSE MIT usulan, CONTRIBUTING, gitleaks bersih; tag v1.0.0 menunggu izin user)
