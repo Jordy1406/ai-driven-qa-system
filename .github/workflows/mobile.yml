@@ -71,7 +71,7 @@ jobs:
         run: |
           for serial in $(adb devices | awk '/^emulator-/ {print $1}'); do adb -s "$serial" emu kill || true; done
           # Tunggu proses qemu benar-benar hilang sebelum job iOS boleh mulai.
-          for _ in $(seq 60); do pgrep -f qemu-system >/dev/null || exit 0; sleep 2; done
+          for _ in $(seq 60); do pgrep '^qemu-system' >/dev/null || exit 0; sleep 2; done
           echo "Proses emulator (qemu) masih hidup setelah 2 menit."; exit 1
 
   ios:
@@ -90,7 +90,7 @@ jobs:
     steps:
       - name: Pastikan emulator Android sudah mati
         run: |
-          if pgrep -f qemu-system >/dev/null; then echo "Emulator Android masih menyala (RAM 8 GB)."; exit 1; fi
+          if pgrep '^qemu-system' >/dev/null; then echo "Emulator Android masih menyala (RAM 8 GB)."; exit 1; fi
       - uses: actions/checkout@v7
       - name: Siapkan toolchain
         run: |
