@@ -31,6 +31,13 @@ jobs:
         run: bash scripts/allure-report.sh
         env:
           ALLURE_HISTORY_DIR: ${{ runner.tool_cache }}/../allure-history/golden
+      # F7.2: titip report di disk runner (bukan artifact, kuota penuh) untuk job `pages`.
+      - name: Siapkan report untuk GitHub Pages
+        if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          dir="${{ runner.tool_cache }}/../allure-publish"
+          rm -rf "$dir" && mkdir -p "$dir"
+          if [ -d allure-report ]; then cp -R allure-report/. "$dir/"; fi
       # Opsional: kuota artifact bisa habis (akun terkunci billing). Report tetap ada di
       # folder kerja runner (playwright-report/), jadi kegagalan upload tidak menggagalkan job.
       - uses: actions/upload-artifact@v7
@@ -40,6 +47,28 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  # F7.2: Allure ke branch gh-pages. Hanya push ke main (tidak pernah dari PR); izin tulis hanya di job ini.
+  # Tetap jalan kalau golden merah, supaya kegagalan bisa dibaca di report.
+  # Mengandalkan satu runner self-hosted (job membaca folder yang ditulis job golden).
+  pages:
+    needs: golden
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: gh-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Publish Allure ke gh-pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export PAGES_REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash scripts/publish-gh-pages.sh "${{ runner.tool_cache }}/../allure-publish"
 
   # F6.1: API fungsional (Playwright project `api`, Restful Booker).
   api-func:
