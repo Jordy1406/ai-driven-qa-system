@@ -1,0 +1,4 @@
+# File device asli berisi UDID/TEAM_ID: JANGAN di-commit
+.env.*.real
+allure-results/
+allure-report/

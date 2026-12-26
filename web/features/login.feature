@@ -1,6 +1,6 @@
 # Card 1 - Login (SauceDemo)
 # Semua scenario login jalan TANPA storageState (tag @no-auth -> fresh context).
-@card-login @no-auth
+@card-login @no-auth @regression
 Feature: Login
   As a SauceDemo user
   I want to log in with my credentials
@@ -10,7 +10,7 @@ Feature: Login
     Given I have no active session
     And I am on the login page
 
-  @LGN-01 @positive
+  @LGN-01 @positive @smoke
   Scenario: Standard user logs in with valid credentials
     When I log in as "standard"
     Then I should see the Products page

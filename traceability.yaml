@@ -28,10 +28,54 @@ cards:
       - { id: CHK-02, type: negative, tag: "@CHK-02", scenario: "Missing required field shows an error (Examples: First Name empty)", status: automated }
       - { id: CHK-03, type: negative, tag: "@CHK-03", scenario: "Missing required field shows an error (Examples: Last Name empty)", status: automated }
       - { id: CHK-04, type: negative, tag: "@CHK-04", scenario: "Missing required field shows an error (Examples: Postal Code empty)", status: automated }
-      - { id: CHK-05, type: negative, tag: "@CHK-05", scenario: "Cancel returns to the cart", status: automated }
+      - { id: CHK-05, type: negative, tag: "@CHK-05", scenario: "Cancel returns to the cart", status: automated, note: "assertion lemah: tidak cek isi keranjang (lihat CHK-09, docs/ai-pitfalls.md)" }
       - id: CHK-06
         type: edge
         tag: "@CHK-06"
         scenario: "Postal Code containing letters"
-        status: needs-clarification
+        status: automated
         clarification: "Apakah Postal Code alfanumerik (mis. 'ABC12') valid? Jika tidak, pesan error apa?"
+        answer: "Valid (format internasional). Q3, keputusan user didelegasikan ke Claude 2026-12-21, testcases.md"
+      - { id: CHK-07, type: positive, tag: "@CHK-07", scenario: "Complete checkout shows the order confirmation", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+      - { id: CHK-08, type: positive, tag: "@CHK-08", scenario: "Order total equals item total plus tax", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+      - { id: CHK-09, type: positive, tag: "@CHK-09", scenario: "Cancel keeps the cart contents", status: automated, source: "TC-11 via /tocode (F1.4, draf AI, review QA)" }
+
+  - card: card-cart
+    title: "Cart"
+    feature_file: web/features/cart.feature
+    feature_tag: "@card-cart"
+    precondition: "fixture cartWithItem (web/fixtures/fixtures.ts)"
+    test_cases:
+      - { id: CRT-01, type: negative, tag: "@CRT-01", scenario: "Removing the only item empties the cart", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-catalog
+    title: "Catalog sorting"
+    feature_file: web/features/catalog.feature
+    feature_tag: "@card-catalog"
+    test_cases:
+      - { id: SRT-01, type: positive, tag: "@SRT-01", scenario: "Sort by price from low to high", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+      - { id: SRT-02, type: positive, tag: "@SRT-02", scenario: "Sort by name from Z to A", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-menu
+    title: "Side menu / logout"
+    feature_file: web/features/menu.feature
+    feature_tag: "@card-menu"
+    test_cases:
+      - { id: LGO-01, type: positive, tag: "@LGO-01", scenario: "Logout returns to the login page and ends the session", status: automated, source: "ROADMAP F1.3 (draf AI, review QA)" }
+
+  - card: card-visual
+    title: "Visual baseline"
+    feature_file: web/features/visual.feature
+    feature_tag: "@card-visual"
+    note: "Hanya jalan dengan VISUAL=1; baseline di web/__screenshots__/ (macOS)."
+    test_cases:
+      - { id: VIS-01, type: positive, tag: "@VIS-01", scenario: "Products page matches the approved baseline", status: automated, source: "ROADMAP F1.5 (draf AI, review QA)" }
+
+  - card: card-checkout-story
+    title: "Checkout story edge cases (F5.1 /alur-ai)"
+    feature_file: web/features/checkout-story.feature
+    feature_tag: "@card-checkout-story"
+    precondition: "fixture cartWithItem (web/fixtures/fixtures.ts)"
+    test_cases:
+      - { id: CHK-10, type: negative, tag: "@CHK-10", scenario: "First Name with only spaces is rejected", status: known-bug, source: "TC-06 + Q2 (F5.1)", bug: "docs/examples/checkout-story/bugreport.md", issue: "https://github.com/Jordy1406/qa-bug-sandbox/issues/1 (private)" }
+      - { id: CHK-11, type: positive, tag: "@CHK-11", scenario: "Order total for two items", status: automated, source: "TC-09 (F5.1)" }
