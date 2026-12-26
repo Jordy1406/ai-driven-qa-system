@@ -88,7 +88,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F5.3 Tabel AI di SDLC & STLC versi kamu di `docs/notes/ai-stlc.md` — cek: file ada (2026-12-20: draf, ditulis ulang user)
 - [x] F5.4 Lab token: catat `/context` sebelum & sesudah `/compact`, bandingkan biaya prompt pendek vs panjang, di `docs/notes/lab-token.md` — cek: file ada (2026-12-21: `docs/notes/lab-token.md`, data log usage asli)
 - [x] F5.5 [MANUAL] Connector GitHub MCP: buat fine-grained token (Issues: read/write, repo ini saja), lalu `claude mcp add` (lihat README) — cek: `claude mcp list` menampilkan github (2026-12-26: token fine-grained Issues R/W repo ini saja; `claude mcp list` → github ✔ Connected, scope local project)
-- [ ] F5.6 Satu issue dibuat dari draft bug report lewat GitHub MCP, setelah user menyetujui teksnya — cek: link issue dicatat di `docs/PROGRESS.md`
+- [x] F5.6 Satu issue dibuat dari draft bug report lewat GitHub MCP, setelah user menyetujui teksnya — cek: link issue dicatat di `docs/PROGRESS.md` (2026-12-26: issue qa-bug-sandbox#1 private via GitHub MCP issue_write)
 - [x] F5.7 Skill `test-failure-triage` dipakai pada satu test gagal, hasilnya di `docs/examples/triage.md` — cek: file ada (2026-12-20)
 - [ ] F5.8 Plugin: bungkus skill triage + subagent reviewer + hook + MCP jadi plugin lokal `plugins/qa-kit`, tes dengan `claude --plugin-dir`, plus coba satu plugin dari marketplace resmi lewat `/plugin` — cek: `plugins/qa-kit/.claude-plugin/plugin.json` ada
 

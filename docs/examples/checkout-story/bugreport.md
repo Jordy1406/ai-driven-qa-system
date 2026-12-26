@@ -1,7 +1,7 @@
 # Bug report (draf AI) — F5.1 `/alur-ai` checkout (langkah 5)
 
-> Draf dari Claude (`prompts/03-failure-to-bugreport.md`), 2026-12-21. **Belum dikirim ke mana pun.** Severity = usulan; keputusan akhir QA.
-> Kirim sebagai issue GitHub di F5.6 (lewat GitHub MCP) setelah user menyetujui teksnya.
+> Draf dari Claude (`prompts/03-failure-to-bugreport.md`), 2026-12-21. Severity = usulan; keputusan akhir QA.
+> **Status 2026-12-26:** dikirim sebagai issue #1 di repo private https://github.com/Jordy1406/qa-bug-sandbox/issues/1 lewat GitHub MCP (teks disetujui user; repo private atas pilihan user, bukan repo publik utama).
 
 ## Klasifikasi
 **Bug aplikasi** (bukan test salah, bukan environment). Alasan dari bukti:

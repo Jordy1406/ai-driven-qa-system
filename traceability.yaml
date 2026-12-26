@@ -77,5 +77,5 @@ cards:
     feature_tag: "@card-checkout-story"
     precondition: "fixture cartWithItem (web/fixtures/fixtures.ts)"
     test_cases:
-      - { id: CHK-10, type: negative, tag: "@CHK-10", scenario: "First Name with only spaces is rejected", status: known-bug, source: "TC-06 + Q2 (F5.1)", bug: "docs/examples/checkout-story/bugreport.md" }
+      - { id: CHK-10, type: negative, tag: "@CHK-10", scenario: "First Name with only spaces is rejected", status: known-bug, source: "TC-06 + Q2 (F5.1)", bug: "docs/examples/checkout-story/bugreport.md", issue: "https://github.com/Jordy1406/qa-bug-sandbox/issues/1 (private)" }
       - { id: CHK-11, type: positive, tag: "@CHK-11", scenario: "Order total for two items", status: automated, source: "TC-09 (F5.1)" }
