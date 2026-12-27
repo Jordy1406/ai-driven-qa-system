@@ -14,7 +14,8 @@
 
 ## Debug & self-healing
 5. AI menebak opsi ESLint dari versi lama (config ditolak). Bagaimana mentor memaksa AI membaca dokumentasi versi yang terpasang dulu: lewat CLAUDE.md, skill, atau MCP dokumentasi?
-6. Self-healing kami sengaja dibatasi hanya mengubah locator. Di tim mentor, siapa yang menyetujui perubahan locator hasil AI, dan apakah ada batas berapa kali boleh "heal" sebelum dianggap bug?
+6. ✅ _(final 2026-12-27: ide dari user, dirapikan bersama Claude, disetujui user)_ Saya ingin AI langsung eksekusi test, dan kalau ketemu error, AI solving sendiri sampai sukses. Tapi di repo saya self-healing dibatasi hanya mengubah locator, supaya bug asli tidak ikut "dihijaukan". Di tim mentor, batasnya di mana: error apa saja yang boleh AI perbaiki sendiri sampai hijau, dan kapan AI harus berhenti lalu melapor sebagai bug ke manusia?
+   - Sub-pertanyaan: siapa yang menyetujui perubahan locator hasil AI, dan apakah ada batas berapa kali boleh "heal" sebelum dianggap bug?
 
 ## Requirement → bug (materi: workflow)
 7. Saat requirement tidak menjawab (mis. Q2 "First Name berisi spasi saja dianggap terisi?"), kami menandai `@clarification @skip`. Bagaimana alur tanya-jawab ini di tim nyata, dan apakah AI boleh membuat draf pertanyaan langsung ke PO?
