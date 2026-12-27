@@ -90,7 +90,7 @@ Kalau tertinggal jadwal: prioritaskan materi kelas (Minggu 1–2), Android, lalu
 - [x] F5.5 [MANUAL] Connector GitHub MCP: buat fine-grained token (Issues: read/write, repo ini saja), lalu `claude mcp add` (lihat README) — cek: `claude mcp list` menampilkan github (2026-12-26: token fine-grained Issues R/W repo ini saja; `claude mcp list` → github ✔ Connected, scope local project)
 - [x] F5.6 Satu issue dibuat dari draft bug report lewat GitHub MCP, setelah user menyetujui teksnya — cek: link issue dicatat di `docs/PROGRESS.md` (2026-12-26: issue qa-bug-sandbox#1 private via GitHub MCP issue_write)
 - [x] F5.7 Skill `test-failure-triage` dipakai pada satu test gagal, hasilnya di `docs/examples/triage.md` — cek: file ada (2026-12-20)
-- [ ] F5.8 Plugin: bungkus skill triage + subagent reviewer + hook + MCP jadi plugin lokal `plugins/qa-kit`, tes dengan `claude --plugin-dir`, plus coba satu plugin dari marketplace resmi lewat `/plugin` — cek: `plugins/qa-kit/.claude-plugin/plugin.json` ada
+- [x] F5.8 Plugin: bungkus skill triage + subagent reviewer + hook + MCP jadi plugin lokal `plugins/qa-kit`, tes dengan `claude --plugin-dir`, plus coba satu plugin dari marketplace resmi lewat `/plugin` — cek: `plugins/qa-kit/.claude-plugin/plugin.json` ada (2026-12-27: validate ✔, triage CHK-10 via --plugin-dir ✔, marketplace pr-review-toolkit dicoba lalu disable)
 
 ## Fase 6 — CI & report (Minggu 7)
 
@@ -118,7 +118,7 @@ Sebelum kelas (Minggu 4, 8 item, sekitar 17 jam):
 - [x] S-A1 `npm run demo`: smoke web + API + Android paralel lalu Allure terbuka — syarat: F1.1, A1, A2, F2.3 — cek: script `demo` ada di package.json dan jalan hijau (2026-12-22: scripts/demo.sh, hijau 2x, ~41 s)
 - [ ] S-A2 Naskah demo "requirement ke bug dalam 5 menit" di `docs/showcase/demo-alur-ai.md`, dilatih 2x dengan waktu tercatat — syarat: F5.1, F5.5, F5.6 — cek: file ada, waktu ≤ 7 menit
 - [x] S-A3 Demo self-healing locator di `docs/showcase/demo-self-healing.md` — syarat: F5.7 — cek: file ada (dilatih 2026-12-20: `docs/showcase/demo-self-healing.md`)
-- [ ] S-C3 Hook demo dirapikan (lint, test terkait, tolak baca rahasia) — syarat: F5.8 — cek: hook terdaftar dan terbukti jalan
+- [x] S-C3 Hook demo dirapikan (lint, test terkait, tolak baca rahasia) — syarat: F5.8 — cek: hook terdaftar dan terbukti jalan (2026-12-27: 3 hook terbukti lolos + diblok, lihat docs/showcase/demo-self-healing.md#hook)
 - [x] S-E1 README etalase versi kelas (GIF, diagram Mermaid, tabel metrik, run 3 perintah; badge menyusul di F7.1) — syarat: S-B1 — cek: README berisi blok `mermaid` dan tabel metrik (2026-12-21: mermaid + tabel metrik + 3 perintah + "Cara dibangun"; GIF menunggu user rekam setelah S-A1)
 - [ ] S-A5 [MANUAL] Video cadangan 2–3 menit (S-A1, S-A2, S-A3, S-C3), link dicatat di `docs/showcase/video.md` — syarat: S-A1, S-A2, S-A3, S-C3 — cek: file berisi link video
 - [ ] S-E3 Slide show-and-tell 5 halaman, kerangka di `docs/showcase/slides.md` — syarat: S-A5, S-B1 — cek: file ada dan user menyetujui

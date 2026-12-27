@@ -17,3 +17,9 @@ Materi kelas: **Plugin, skills, MCP & connector**. Draf Claude 2026-12-20 — tu
 - Setiap MCP server menambah daftar tool ke konteks (bisa ribuan token) — angka nyata: lihat `/context` di `docs/notes/ai-basics.md`.
 - Hook tidak memakan token model kecuali outputnya dikirim balik ke Claude (mis. alasan `deny`).
 - Subagent menghemat konteks sesi utama: log panjang tetap di konteks subagent.
+
+## Hasil uji F5.8 (2026-12-27)
+- `claude plugin validate ./plugins/qa-kit` → ✔ Validation passed (1 skill, 1 agent, 2 hook, 1 MCP).
+- `claude -p "/qa-kit:test-failure-triage CHK-10 ..." --plugin-dir ./plugins/qa-kit` → exit 0, klasifikasi "Bug aplikasi yang sudah diketahui" lengkap dengan bukti, tidak ada kode yang diubah.
+- Plugin marketplace resmi yang dicoba: **pr-review-toolkit** (anthropics/claude-plugins-official, v1.0.1, scope local). Agent `pr-test-analyzer` dipakai untuk mereview test Mac. Temuan paling penting: `TextEditScreen.closeAllDocuments()` bisa membuang dokumen TextEdit yang belum disimpan.
+- Biaya konteks yang selalu terpakai: qa-kit ~186 token, pr-review-toolkit ~2.035 token. Karena tidak dipakai rutin, pr-review-toolkit di-**disable** (`claude plugin disable pr-review-toolkit@anthropic-plugin-directory --scope local`) dan bisa di-enable lagi saat butuh review PR.
