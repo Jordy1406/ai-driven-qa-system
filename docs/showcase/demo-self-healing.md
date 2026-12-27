@@ -49,5 +49,17 @@ Perbaikan yang diharapkan = kebalikan diff di atas (`'checkout-button'` → `'ch
 ## Cadangan kalau demo live macet
 Tampilkan file ini + `docs/examples/triage.md`, atau video S-A5.
 
-## Hook (diisi saat S-C3)
-_Belum: menunggu F5.8 selesai diuji dengan `claude --plugin-dir`._
+## Hook (S-C3, diuji 2026-12-27)
+Hook ada di `plugins/qa-kit/hooks/hooks.json`. Yang menjalankan adalah harness, bukan model, jadi hasilnya deterministik.
+
+| Hook | Event | Kasus lolos | Kasus diblok |
+| --- | --- | --- | --- |
+| `format.sh` (Prettier + `eslint --fix` untuk `*.ts`) | PostToolUse Write/Edit | `api/get-with-retry.ts` → `eslint --fix OK` | file sementara berisi variabel tak terpakai → `decision: block` + error `@typescript-eslint/no-unused-vars` |
+| `related-test.sh` (jalankan HANYA spec yang diedit) | PostToolUse Write/Edit | `api/petstore.contract.api.spec.ts` → `HIJAU` | spec sementara `expect(1 + 1).toBe(3)` → `MERAH` + `decision: block` |
+| `guard-secrets.sh` (tolak `.env` / `.env.*.real` / storageState) | PreToolUse Bash/Read/Grep | `ls docs` → tanpa output (lolos) | `cat .env.demo.real` → `permissionDecision: deny` |
+
+Spec di `mobile/` sengaja tidak dijalankan otomatis karena butuh emulator/device. Hook cuma menampilkan pesan perintah manualnya.
+
+Bukti lewat harness (`claude -p ... --plugin-dir ./plugins/qa-kit`): perintah `cat .env.demo.real` diblok dengan alasan
+"qa-kit: akses ke file rahasia (.env / .env.*.real / storageState) ditolak (guardrail #8)." File `.env.demo.real` sengaja tidak ada, jadi tidak ada rahasia yang bisa bocor.
+File sementara demo sudah dihapus. Confidence: tinggi untuk ketiga hook di level script, tinggi untuk guard lewat harness. Format dan related-test lewat harness belum dicoba live.
