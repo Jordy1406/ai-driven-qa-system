@@ -6,12 +6,6 @@
  */
 export const isIOS = () => driver.isIOS;
 
-/**
- * Simulator iOS (DEVICE=virtual). Di simulator Xcode 27 yang headless, keyboard software tidak bisa
- * ditutup lewat Appium dan menutupi form -> test yang butuh mengetik di form dilewati (lihat docs/ai-pitfalls.md).
- */
-export const isIOSSimulator = () => driver.isIOS && process.env.DEVICE === 'virtual';
-
 /** resource-id Android My Demo App, mis. androidId('cartTV') */
 export const androidId = (id: string) => `id=com.saucelabs.mydemoapp.android:id/${id}`;
 

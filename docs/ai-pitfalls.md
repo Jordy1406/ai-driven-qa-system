@@ -39,6 +39,11 @@ Tambahkan satu bagian `##` per kejadian (audit F5.2 menghitung jumlah `##`). For
 - Kenapa salah: Xcode 27 di mesin ini tidak punya Simulator.app, jadi toggle hardware keyboard tidak berlaku; app tidak resign first responder. Field Zip/Country dan tombol "To Payment" tertutup keyboard di iPhone 16 Pro.
 - Aturan baru di AGENTS.md (kalau terulang 2x): belum (1x). Workaround: test yang butuh mengetik dilewati di simulator (`isIOSSimulator()`), verifikasi di iPhone asli.
 - Update 2026-12-22 (1 percobaan Maestro): `inputText` + `hideKeyboard` Maestro berhasil mengisi Full Name/Address/City/Zip/Country walau tertutup keyboard, tapi field Zip memakai keyboard angka tanpa Return -> `hideKeyboard` tidak menutupnya dan `tapOn 'To Payment'` tetap kena keyboard. Belum dicoba: tap di area kosong/judul setelah angka, atau `scroll`. Belum dipakai di wdio.
+- Update 2026-12-27 (SELESAI di simulator): setelah `setValue`, kirim satu Tab dari keyboard hardware: `driver.execute('mobile: performIoHidEvent', { page: 0x07, usage: 0x2b, durationSeconds: 0.05 })`. Keyboard software hilang, tombol `To Payment` / `Review Order` bisa di-tap, checkout tembus. Skip checkout di simulator dihapus. Tidak perlu ubah preferensi simulator.
+- Jebakan: `driver.isKeyboardShown()` tetap `true` walau keyboard sudah hilang, sehingga event HID sempat dianggap gagal. Cek lewat screenshot atau tampil/tidaknya `XCUIElementTypeKeyboard`, jangan percaya satu API status.
+- Jebakan kedua: field expiry iOS menyisipkan "/" sendiri; mengetik "03/29" hanya menyisakan "03" (tanpa error). Ketik "0329".
+- Tidak berhasil: Return, `mobile: hideKeyboard`, newline, tap judul/navbar, drag, rotate, lock, preferensi keyboard di simulator, `setHardwareKeyboardEnabled` (CoreSimulator), DeviceHub `alwaysSimulateHardwareKeyboard`.
+- Batasan: diverifikasi di Mac dengan DeviceHub berjalan di latar; belum diverifikasi di iPhone asli dan belum di run CI.
 
 ## Cek proses emulator memberi positif palsu (`pgrep -f`)
 - Tanggal / fase: 2026-12-25, F6.3

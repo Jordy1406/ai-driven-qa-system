@@ -29,8 +29,10 @@ export const payment: PaymentData = {
   securityCode: '123',
 };
 
-/** Teks layar konfirmasi (diamati di emulator, F2.4) */
+/** Teks layar konfirmasi (Android: emulator, F2.4; iOS: simulator, F3.5) */
 export const checkoutMessages = {
   complete: 'Checkout Complete',
   thankYou: 'Thank you for your order',
+  thankYouIOS:
+    'Thank you for your order. Your order has been dispatched and will arrive as soon as possible!',
 };
