@@ -1,4 +1,4 @@
-# Pertanyaan untuk mentor (F3.6) — DRAF
+# Pertanyaan untuk mentor (F3.6) — no. 4, 6, 7 final versi user (2026-12-30)
 
 > Draf dari Claude, disusun dari kejadian nyata di repo ini (`docs/PROGRESS.md`, `docs/ai-pitfalls.md`, `docs/error-book.md`).
 > **Tugasmu:** coret yang tidak relevan, ubah ke kalimatmu sendiri, tambah yang muncul saat Minggu 3–4 (Android/iOS). Final paling lambat 16 Jan 2027.
@@ -19,7 +19,7 @@
    - Sub-pertanyaan: siapa yang menyetujui perubahan locator hasil AI, dan apakah ada batas berapa kali boleh "heal" sebelum dianggap bug?
 
 ## Requirement → bug (materi: workflow)
-7. Saat requirement tidak menjawab (mis. Q2 "First Name berisi spasi saja dianggap terisi?"), kami menandai `@clarification @skip`. Bagaimana alur tanya-jawab ini di tim nyata, dan apakah AI boleh membuat draf pertanyaan langsung ke PO?
+7. ✅ _(final 2026-12-30: pendapat user, dirapikan jadi pertanyaan)_ Saat requirement tidak menjawab (mis. Q2 "First Name berisi spasi saja dianggap terisi?"), kami menandai `@clarification @skip`. Menurut saya AI boleh membuat draf pertanyaan ke PO, supaya komunikasi AI dan PO lebih enak dan flow, logic bisnis, serta sisi teknisnya jadi satu pemahaman. Di repo saya draf itu tetap dicek QA sebelum dikirim. Di tim mentor, bagaimana alurnya: apakah AI boleh mengirim langsung ke PO (mis. lewat Jira/Trello/Slack), atau selalu lewat QA dulu? Bagaimana jawaban PO dicatat supaya jadi acuan test?
 
 ## Performance
 8. Threshold k6 untuk server publik kami longgarkan ke p95 1500 ms karena latensi dari Indonesia. Bagaimana mentor menentukan threshold awal kalau belum ada SLA tertulis?

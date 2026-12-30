@@ -143,3 +143,4 @@ Definisi "lancar": `npx playwright test --project=golden` hijau 3x berturut-turu
 - 2026-12-30 S-E3 (kerangka): docs/showcase/slides.md 5 halaman disetujui user; link video menunggu S-A5 (belum dicentang).
 - 2026-12-30 S-C4 ✅: command `.claude/commands/review-pr.md` (subagent test-reviewer qa-kit via `claude -p --plugin-dir`, 6 file mobile PR #2: 5/6 lolos, poin 6 Android belum terbukti, 5 temuan); komentar diposting setelah user setuju: https://github.com/Jordy1406/ai-driven-qa-system/pull/2#issuecomment-8222861102
 - 2026-12-30 F3.6 (2/3): pertanyaan no. 4 (metrik AI) final pakai kalimat user (AI membantu menjawab issue/kendala supaya code ringan & efisien dari logic hingga implementasi) + cara membuktikan dengan angka. Sisa: no. 7.
+- 2026-12-30 F3.6 ✅: pertanyaan no. 7 (requirement → PO) final pakai pendapat user (AI boleh bikin draf ke PO supaya flow/logic bisnis/teknis satu pemahaman; tetap dicek QA). Q6, Q4, Q7 final; Q9 mobile opsional.
