@@ -130,7 +130,7 @@ Setelah kelas:
 - [x] S-B4 Tren performa k6 di CI — syarat: A4, F6.1 — cek: artifact/grafik p95 antar run tersedia (2026-12-22: lokal 2 titik p95 501.1 -> 365.5 ms; job api-k6 + artifact k6-trend siap, CI belum diverifikasi; dashboard S-B2 belum ada)
 - [x] S-C1 Eval untuk Prompt 01 — syarat: F5.1 — cek: `evals/` berisi story + skor otomatis (2026-12-22: evals/ story + score.mjs deterministik; perbaikan prompt yang menaikkan skor belum - butuh run model)
 - [ ] S-C2 Plugin qa-kit dipublikasikan dengan marketplace — syarat: F5.8, F0.6 — cek: `/plugin marketplace add` dari repo publik berhasil
-- [ ] S-C4 Subagent reviewer komentar di PR — syarat: F5.8, F6.1 — cek: satu PR berisi komentar checklist
+- [x] S-C4 Subagent reviewer komentar di PR — syarat: F5.8, F6.1 — cek: satu PR berisi komentar checklist (2026-12-30: `/review-pr 2` → komentar checklist test-reviewer di https://github.com/Jordy1406/ai-driven-qa-system/pull/2#issuecomment-8222861102, teks disetujui user)
 - [ ] S-D1 Skenario mobile nyata — syarat: F2.4, F3.5 — cek: minimal 4 test baru bertag
 - [x] S-D2 Contract test API dari OpenAPI — syarat: A3, A5 — cek: test contract hijau (2026-12-25: `api/petstore.contract.api.spec.ts` + snapshot spec di `api/contracts/`, 2 test hijau 3x, mutasi kontrak merah)
 - [x] S-D3 OWASP ZAP baseline di CI — syarat: F6.1 — cek: job zap ada (2026-12-25: job `zap` + `scripts/zap-baseline.sh` siap, lokal FAIL 0 / WARN 9 / PASS 53; belum dicentang sampai job jalan di GitHub Actions) (2026-12-25: job zap hijau di CI run 51785768649, passive baseline)
