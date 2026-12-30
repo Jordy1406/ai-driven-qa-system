@@ -10,7 +10,8 @@
 
 ## Cek hasil AI (materi: jalankan & cek hasil AI)
 3. Kami menemukan test lama (CHK-05) yang **tetap hijau walau fiturnya rusak** lewat uji mutasi manual. Apakah mentor memakai mutation testing otomatis (mis. Stryker) untuk test buatan AI, atau cukup checklist review?
-4. Bagaimana cara mengukur "akurasi AI" yang adil? Di `docs/ai-metrics.md` kami catat "lolos review pertama" dan "baris diubah manual". Metrik apa lagi yang dipakai di tim sungguhan?
+4. ✅ _(final 2026-12-30: kalimat user, dirapikan jadi pertanyaan)_ Menurut saya AI sangat membantu menjawab seluruh issue dan kendala yang terjadi, supaya code lebih ringan dan efisien, dari logic hingga implementasinya. Tapi bagaimana membuktikannya dengan angka, bukan hanya perasaan? Di `docs/ai-metrics.md` saya baru mencatat "lolos review pertama" dan "baris diubah manual". Metrik apa yang dipakai di tim mentor untuk menunjukkan AI benar-benar menghemat waktu dan membuat code lebih efisien?
+   - Sub-pertanyaan: kalau AI benar soal masalahnya tapi salah soal penyebabnya (contoh: risiko data TextEdit hilang), itu dihitung akurat atau tidak?
 
 ## Debug & self-healing
 5. AI menebak opsi ESLint dari versi lama (config ditolak). Bagaimana mentor memaksa AI membaca dokumentasi versi yang terpasang dulu: lewat CLAUDE.md, skill, atau MCP dokumentasi?
