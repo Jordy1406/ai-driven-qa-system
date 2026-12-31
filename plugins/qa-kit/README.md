@@ -23,6 +23,7 @@ claude --plugin-dir ./plugins/qa-kit
 claude plugin marketplace add Jordy1406/ai-driven-qa-system --sparse .claude-plugin plugins
 claude plugin install qa-kit@ai-driven-qa
 ```
+Selama PR #2 belum di-merge ke `main`, tambahkan nama branch: `Jordy1406/ai-driven-qa-system#chore/install-kit`.
 Di dalam sesi Claude Code bisa juga: `/plugin marketplace add Jordy1406/ai-driven-qa-system` lalu `/plugin install qa-kit@ai-driven-qa`.
 
 Hook dan skill mengasumsikan struktur repo seperti repo ini (`api/`, `mobile/`, Prettier/ESLint terpasang lewat `npm ci`).
