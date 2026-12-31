@@ -87,6 +87,8 @@ export class TextEditScreen {
   /** Tutup dokumen aktif tanpa menyimpan. */
   async closeWithoutSaving() {
     const before = await this.openTextViews.length;
+    // Tidak ada dokumen terbuka (mis. test gagal sebelum newDocument): jangan tambah error kedua yang menutupi penyebab asli.
+    if (before === 0) return;
     await driver.execute('macos: keys', {
       bundleId: BUNDLE_ID,
       keys: [{ key: 'w', modifierFlags: COMMAND }],
