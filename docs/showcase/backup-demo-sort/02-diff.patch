@@ -1,0 +1,250 @@
+diff --git a/docs/bug-reports/BUG-2026-12-31-problem-user-sort-z-a.md b/docs/bug-reports/BUG-2026-12-31-problem-user-sort-z-a.md
+new file mode 100644
+index 0000000..35a4937
+--- /dev/null
++++ b/docs/bug-reports/BUG-2026-12-31-problem-user-sort-z-a.md
+@@ -0,0 +1,43 @@
++# [Katalog] Memilih "Name (Z to A)" tidak mengurutkan produk saat login sebagai `problem_user`
++- Status: draft (menunggu review QA)
++- Kartu / test ID: card-sort-products / SRT-05
++- Severity (usulan): major. Fitur sort nama tidak berfungsi sama sekali pada alur yang diuji. Katalog tetap tampil, tetapi dampak ke keranjang/checkout tidak diperiksa. `problem_user` adalah akun demo, jadi QA boleh menurunkan severity.
++- Environment: https://www.saucedemo.com; run test: project `golden` (Desktop Chrome), Playwright 1.66.0, Chromium bawaan 160.0.8195.19; reproduksi manual: browser Playwright MCP (versi tidak dicatat); tanggal 2026-12-31; HEAD `89ef34c` dengan perubahan belum di-commit (termasuk `web/features/sort-products.feature`)
++
++## Langkah reproduksi
++1. Buka https://www.saucedemo.com tanpa sesi login.
++2. Login sebagai `problem_user` (password dari `test-data/users.ts`).
++3. Tunggu daftar produk (`inventory-list`) tampil.
++4. Pada dropdown sort, pilih "Name (Z to A)".
++
++## Expected (sumber: AC3 `requirements/card-sort-products.md`, test design SRT-05)
++Produk terurut menurut nama dari Z ke A:
++1. Test.allTheThings() T-Shirt (Red)
++2. Sauce Labs Onesie
++3. Sauce Labs Fleece Jacket
++4. Sauce Labs Bolt T-Shirt
++5. Sauce Labs Bike Light
++6. Sauce Labs Backpack
++
++Catatan sumber: AC3 tidak menyebut akun. Berlakunya untuk `problem_user` adalah asumsi test design (Asumsi 2) yang perlu dikonfirmasi QA/PO.
++
++## Actual
++- Urutan nama tetap A ke Z (Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, T-Shirt Red).
++- Dropdown tetap menunjukkan "Name (A to Z)" (`[selected]`).
++- Tidak ada pesan error di halaman yang terlihat pada screenshot. Console tidak mencatat error baru saat opsi dipilih.
++
++## Bukti
++- Command: run langkah 03 pada project `golden` (hasil: 3 passed, 4 skipped, 1 failed). Baris command persisnya tidak tercatat di output run.
++- Pesan error: `expect(received).toEqual(expected) // deep equality` di `web/steps/catalog.steps.ts:22` (step `Then the product names should be in reverse alphabetical order`).
++- Artefak run:
++  - `test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/trace.zip`
++  - `test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/test-failed-1.png`
++  - `test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/error-context.md`
++- Screenshot reproduksi manual (setelah memilih Z to A): `docs/bug-reports/BUG-2026-12-31-problem-user-sort-z-a.png`
++- `test-results/` dapat tertimpa oleh run berikutnya; lampirkan trace ke tiket bila disetujui.
++
++## Catatan
++- Confidence: tinggi untuk perilaku (gagal di run otomatis dan terulang pada satu reproduksi manual). Sedang untuk statusnya sebagai bug terhadap AC3, karena cakupan akun `problem_user` belum dikonfirmasi.
++- Akar masalah tidak diselidiki.
++- Pembanding `standard_user` (SRT-02) tidak dijalankan ulang dalam sesi reproduksi ini.
++- Pengamatan lain, di luar bug ini dan belum diverifikasi: pada screenshot, gambar produk yang terlihat untuk `problem_user` semuanya sama (foto anjing). Perlu laporan terpisah bila QA menganggap relevan.
+diff --git a/docs/test-design/card-sort-products.md b/docs/test-design/card-sort-products.md
+new file mode 100644
+index 0000000..21de8fd
+--- /dev/null
++++ b/docs/test-design/card-sort-products.md
+@@ -0,0 +1,52 @@
++# Test design — card-sort-products (prompt 01 v1)
++
++Draf AI, menunggu review QA (guardrail #1). Kartu: `requirements/card-sort-products.md`.
++
++| ID | Tipe | Judul | Precondition | Langkah | Expected | Sumber (AC#) | Status |
++|---|---|---|---|---|---|---|---|
++| SRT-01 | positive | Sort by price from low to high | Sesi `standard_user`, di halaman products | Pilih "Price (low to high)" | Harga terurut naik | AC2 | covered (automated, `web/features/catalog.feature`) |
++| SRT-02 | positive | Sort by name from Z to A | Sesi `standard_user`, di halaman products | Pilih "Name (Z to A)" | Nama terurut turun | AC3 | covered (automated, `web/features/catalog.feature`) |
++| SRT-03 | positive | Dropdown sort punya 4 opsi | Sesi `standard_user`, di halaman products | Baca daftar opsi dropdown sort | Tepat 4 opsi: Name (A to Z), Name (Z to A), Price (low to high), Price (high to low) | AC1 | proposed |
++| SRT-04 | positive | Urutan default Name (A to Z) | Sesi `standard_user` | Buka katalog tanpa memilih sort | Dropdown menunjukkan Name (A to Z) dan nama produk terurut naik | AC4 | proposed |
++| SRT-05 | negative | Sort Z to A pada akun `problem` | Tanpa sesi (`@no-auth`), data `problem` dari `test-data/users.ts` | Login, lalu pilih "Name (Z to A)" | Nama terurut turun | AC3 | proposed (lihat Asumsi 2 dan 3) |
++| SRT-06 | edge | Sort by price from high to low | Sesi `standard_user`, di halaman products | Pilih "Price (high to low)" | Belum ditulis di AC | AC1 (hanya nama opsi) | needs-clarification |
++| SRT-07 | edge | Kembali ke Name (A to Z) setelah memilih opsi lain | Sesi `standard_user`, di halaman products | Pilih "Name (Z to A)", lalu "Name (A to Z)" | Belum ditulis di AC | AC1, AC4 (default saja) | needs-clarification |
++| SRT-08 | edge | Urutan produk berharga sama | Sesi `standard_user`, di halaman products | Pilih sort berdasarkan harga, lihat produk dengan harga sama | Belum ditentukan | AC2 | needs-clarification |
++| SRT-09 | edge | Sort setelah buka detail produk lalu kembali | Sesi `standard_user`, sort selain default sudah dipilih | Buka detail produk, kembali ke katalog | Belum diputuskan | Catatan kartu | needs-clarification |
++
++## Pertanyaan klarifikasi
++- SRT-06: Apakah "Price (high to low)" wajib mengurutkan harga turun? Kartu hanya menyebut nama opsinya (AC1), tidak perilakunya.
++- SRT-07: Apakah memilih kembali "Name (A to Z)" wajib mengurutkan nama naik? AC4 hanya mengatur urutan default.
++- SRT-08: Untuk produk berharga sama, apakah ada aturan urutan kedua (mis. berdasarkan nama)?
++- SRT-09: Apakah pilihan sort tetap tersimpan setelah buka detail produk lalu kembali? Apakah aturannya sama untuk tombol back browser dan reload?
++- SRT-05: Apakah AC sort berlaku untuk semua akun, termasuk akun demo `problem_user`?
++
++## Asumsi
++1. "Naik" dan "turun" pada nama berarti urutan abjad, sama dengan assertion SRT-02 (`localeCompare`).
++2. SRT-05 menganggap "pembeli yang sudah login" pada user story mencakup `problem_user`. Kalau QA/PO bilang tidak, hapus kasus ini.
++3. SRT-05 diperkirakan merah: verifikasi 2026-12-26 mencatat `problem_user` tidak mengubah urutan. Itu pengamatan, bukan sumber expected result. Menurut `docs/showcase/demo-alur-ai.md`, scenario ini untuk demo dan tidak di-commit ke suite.
++4. `error_user` tidak dibuatkan test case karena tidak ada di `test-data/users.ts`.
++5. SRT-01/SRT-02 hanya memeriksa urutan hasil, tidak diubah oleh draf ini.
++
++## Usulan traceability (belum ditulis ke `traceability.yaml`)
++SRT-01 dan SRT-02 tetap di `card-catalog`, tidak diduplikasi. `feature_file` di bawah belum ada dan dibuat di langkah 02.
++
++```yaml
++  - card: card-sort-products
++    title: "Urutkan produk di katalog"
++    feature_file: web/features/sort-products.feature
++    feature_tag: "@card-sort-products"
++    test_cases:
++      - { id: SRT-03, type: positive, tag: "@SRT-03", scenario: "Sort dropdown offers four options", status: proposed }
++      - { id: SRT-04, type: positive, tag: "@SRT-04", scenario: "Default order is name from A to Z", status: proposed }
++      - { id: SRT-05, type: negative, tag: "@SRT-05", scenario: "Problem user sorts by name from Z to A", status: proposed }
++      - { id: SRT-06, type: edge, tag: "@SRT-06", scenario: "Sort by price from high to low", status: needs-clarification }
++      - { id: SRT-07, type: edge, tag: "@SRT-07", scenario: "Switch back to name from A to Z", status: needs-clarification }
++      - { id: SRT-08, type: edge, tag: "@SRT-08", scenario: "Order of products with the same price", status: needs-clarification }
++      - { id: SRT-09, type: edge, tag: "@SRT-09", scenario: "Sort selection after returning from product detail", status: needs-clarification }
++```
++
++## Bukti & confidence
++- Sumber yang dibaca: `requirements/card-sort-products.md`, `prompts/01-analyze-requirement.v1.md`, `traceability.yaml`, `web/features/catalog.feature`, `web/steps/catalog.steps.ts`, `docs/showcase/demo-alur-ai.md`, `test-data/users.ts` (baris nama akun).
++- Aplikasi tidak dibuka pada langkah ini; perilaku sort merujuk verifikasi 2026-12-26.
++- Confidence: tinggi untuk SRT-01 sampai SRT-04 (langsung dari AC). Sedang untuk SRT-05 (bergantung pada Asumsi 2). SRT-06 sampai SRT-09 tidak punya expected sampai dijawab.
+diff --git a/traceability.yaml b/traceability.yaml
+index df24ac2..1a45153 100644
+--- a/traceability.yaml
++++ b/traceability.yaml
+@@ -79,3 +79,17 @@ cards:
+     test_cases:
+       - { id: CHK-10, type: negative, tag: "@CHK-10", scenario: "First Name with only spaces is rejected", status: known-bug, source: "TC-06 + Q2 (F5.1)", bug: "docs/examples/checkout-story/bugreport.md", issue: "https://github.com/Jordy1406/qa-bug-sandbox/issues/1 (private)" }
+       - { id: CHK-11, type: positive, tag: "@CHK-11", scenario: "Order total for two items", status: automated, source: "TC-09 (F5.1)" }
++
++  - card: card-sort-products
++    title: "Urutkan produk di katalog"
++    feature_file: web/features/sort-products.feature
++    feature_tag: "@card-sort-products"
++    note: "AC2/AC3 untuk standard_user tercakup SRT-01/SRT-02 di card-catalog."
++    test_cases:
++      - { id: SRT-03, type: positive, tag: "@SRT-03", scenario: "Sort dropdown offers four options", status: automated }
++      - { id: SRT-04, type: positive, tag: "@SRT-04", scenario: "Default order is name from A to Z", status: automated }
++      - { id: SRT-05, type: negative, tag: "@SRT-05", scenario: "Problem user sorts by name from Z to A", status: proposed }
++      - { id: SRT-06, type: edge, tag: "@SRT-06", scenario: "Sort by price from high to low", status: needs-clarification }
++      - { id: SRT-07, type: edge, tag: "@SRT-07", scenario: "Switch back to name from A to Z", status: needs-clarification }
++      - { id: SRT-08, type: edge, tag: "@SRT-08", scenario: "Order of products with the same price", status: needs-clarification }
++      - { id: SRT-09, type: edge, tag: "@SRT-09", scenario: "Sort selection after returning from product detail", status: needs-clarification }
+diff --git a/web/features/sort-products.feature b/web/features/sort-products.feature
+new file mode 100644
+index 0000000..e89e862
+--- /dev/null
++++ b/web/features/sort-products.feature
+@@ -0,0 +1,65 @@
++# Card - Urutkan produk di katalog (requirements/card-sort-products.md).
++# Draf AI dari docs/test-design/card-sort-products.md (Gate 1 disetujui QA).
++# AC2 dan AC3 untuk standard_user sudah tercakup SRT-01/SRT-02 di catalog.feature.
++# Default memakai storageState standard_user; SRT-05 (@no-auth) login sendiri, jadi tanpa Background.
++@card-sort-products @regression
++Feature: Sort products in the catalog
++  As a logged in shopper
++  I want to sort the product list
++  So that I can find the product I want faster
++
++  @SRT-03 @positive
++  Scenario: Sort dropdown offers four options
++    Given I am on the products page
++    Then the sort dropdown should offer exactly these options:
++      | Name (A to Z)       |
++      | Name (Z to A)       |
++      | Price (low to high) |
++      | Price (high to low) |
++
++  @SRT-04 @positive
++  Scenario: Default order is name from A to Z
++    Given I am on the products page
++    Then the selected sort option should be "Name (A to Z)"
++    And the product names should be in alphabetical order
++
++  # Diperkirakan MERAH: problem_user tidak mengurutkan (bug aplikasi). Jangan dilemahkan.
++  @SRT-05 @negative @no-auth
++  Scenario: Problem user sorts by name from Z to A
++    Given I have no active session
++    And I am on the login page
++    When I log in as "problem"
++    Then I should see the Products page
++    When I sort the products by "Name (Z to A)"
++    Then the product names should be in reverse alphabetical order
++
++  # Pertanyaan: apakah "Price (high to low)" wajib mengurutkan harga turun? AC1 hanya menyebut nama opsi.
++  @SRT-06 @edge @clarification @skip
++  Scenario: Sort by price from high to low
++    Given I am on the products page
++    When I sort the products by "Price (high to low)"
++    Then the expected behaviour is pending clarification
++
++  # Pertanyaan: apakah memilih kembali "Name (A to Z)" wajib mengurutkan nama naik? AC4 hanya mengatur default.
++  @SRT-07 @edge @clarification @skip
++  Scenario: Switch back to name from A to Z
++    Given I am on the products page
++    When I sort the products by "Name (Z to A)"
++    And I sort the products by "Name (A to Z)"
++    Then the expected behaviour is pending clarification
++
++  # Pertanyaan: untuk produk berharga sama, apakah ada aturan urutan kedua (mis. berdasarkan nama)?
++  @SRT-08 @edge @clarification @skip
++  Scenario: Order of products with the same price
++    Given I am on the products page
++    When I sort the products by "Price (low to high)"
++    Then the expected behaviour is pending clarification
++
++  # Pertanyaan: apakah pilihan sort tetap tersimpan setelah buka detail produk lalu kembali?
++  # Apakah sama untuk tombol back browser dan reload? (QA: belum ada keputusan.)
++  # Langkah buka detail belum diautomasi.
++  @SRT-09 @edge @clarification @skip
++  Scenario: Sort selection after returning from product detail
++    Given I am on the products page
++    When I sort the products by "Name (Z to A)"
++    Then the expected behaviour is pending clarification
+diff --git a/web/pages/InventoryPage.ts b/web/pages/InventoryPage.ts
+index 1c4d18e..3f44343 100644
+--- a/web/pages/InventoryPage.ts
++++ b/web/pages/InventoryPage.ts
+@@ -7,6 +7,8 @@ export class InventoryPage extends BasePage {
+   readonly cartLink: Locator;
+   readonly cartBadge: Locator;
+   readonly sortSelect: Locator;
++  readonly sortOptions: Locator;
++  readonly selectedSortOption: Locator;
+   readonly itemNames: Locator;
+   readonly itemPrices: Locator;
+ 
+@@ -16,6 +18,8 @@ export class InventoryPage extends BasePage {
+     this.cartLink = page.getByTestId('shopping-cart-link');
+     this.cartBadge = page.getByTestId('shopping-cart-badge');
+     this.sortSelect = page.getByTestId('product-sort-container');
++    this.sortOptions = this.sortSelect.getByRole('option');
++    this.selectedSortOption = this.sortSelect.getByRole('option', { selected: true });
+     this.itemNames = page.getByTestId('inventory-item-name');
+     this.itemPrices = page.getByTestId('inventory-item-price');
+   }
+diff --git a/web/steps/catalog.steps.ts b/web/steps/catalog.steps.ts
+index 426828c..81d6366 100644
+--- a/web/steps/catalog.steps.ts
++++ b/web/steps/catalog.steps.ts
+@@ -1,4 +1,5 @@
+ import { Given, When, Then, expect } from '../fixtures/fixtures';
++import { DataTable } from 'playwright-bdd';
+ 
+ Given('I am on the products page', async ({ inventoryPage }) => {
+   await inventoryPage.goto();
+@@ -20,3 +21,17 @@ Then('the product names should be in reverse alphabetical order', async ({ inven
+   expect(names.length).toBeGreaterThan(1);
+   expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
+ });
++
++Then('the sort dropdown should offer exactly these options:', async ({ inventoryPage }, table: DataTable) => {
++  await expect(inventoryPage.sortOptions).toHaveText(table.raw().map(([label]) => label));
++});
++
++Then('the selected sort option should be {string}', async ({ inventoryPage }, label: string) => {
++  await expect(inventoryPage.selectedSortOption).toHaveText(label);
++});
++
++Then('the product names should be in alphabetical order', async ({ inventoryPage }) => {
++  const names = await inventoryPage.productNames();
++  expect(names.length).toBeGreaterThan(1);
++  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
++});

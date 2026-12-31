@@ -1,0 +1,64 @@
+
+Running 8 tests using 4 workers
+
+  ✓  1 [setup] › web/setup/auth.setup.ts:8:1 › authenticate as standard_user (801ms)
+  -  2 [golden] › .features-gen/sort-products.feature.spec.js:26:8 › Sort products in the catalog › Sort by price from high to low @card-sort-products @regression @SRT-06 @edge @clarification @skip
+  -  3 [golden] › .features-gen/sort-products.feature.spec.js:32:8 › Sort products in the catalog › Switch back to name from A to Z @card-sort-products @regression @SRT-07 @edge @clarification @skip
+  -  4 [golden] › .features-gen/sort-products.feature.spec.js:39:8 › Sort products in the catalog › Order of products with the same price @card-sort-products @regression @SRT-08 @edge @clarification @skip
+  -  5 [golden] › .features-gen/sort-products.feature.spec.js:45:8 › Sort products in the catalog › Sort selection after returning from product detail @card-sort-products @regression @SRT-09 @edge @clarification @skip
+  ✓  6 [golden] › .features-gen/sort-products.feature.spec.js:11:3 › Sort products in the catalog › Default order is name from A to Z @card-sort-products @regression @SRT-04 @positive (611ms)
+  ✓  7 [golden] › .features-gen/sort-products.feature.spec.js:6:3 › Sort products in the catalog › Sort dropdown offers four options @card-sort-products @regression @SRT-03 @positive (622ms)
+  ✘  8 [golden] › .features-gen/sort-products.feature.spec.js:17:3 › Sort products in the catalog › Problem user sorts by name from Z to A @card-sort-products @regression @SRT-05 @negative @no-auth (665ms)
+
+
+  1) [golden] › .features-gen/sort-products.feature.spec.js:17:3 › Sort products in the catalog › Problem user sorts by name from Z to A @card-sort-products @regression @SRT-05 @negative @no-auth › Then the product names should be in reverse alphabetical order 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   "Test.allTheThings() T-Shirt (Red)",
+    -   "Sauce Labs Onesie",
+    -   "Sauce Labs Fleece Jacket",
+    -   "Sauce Labs Bolt T-Shirt",
+    -   "Sauce Labs Bike Light",
+        "Sauce Labs Backpack",
+    +   "Sauce Labs Bike Light",
+    +   "Sauce Labs Bolt T-Shirt",
+    +   "Sauce Labs Fleece Jacket",
+    +   "Sauce Labs Onesie",
+    +   "Test.allTheThings() T-Shirt (Red)",
+      ]
+
+       at web/steps/catalog.steps.ts:22
+
+      20 |   const names = await inventoryPage.productNames();
+      21 |   expect(names.length).toBeGreaterThan(1);
+    > 22 |   expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
+         |                 ^
+      23 | });
+      24 |
+      25 | Then('the sort dropdown should offer exactly these options:', async ({ inventoryPage }, table: DataTable) => {
+        at Object.<anonymous> (/Users/jdprsi/Documents/AI-Driven QA System/web/steps/catalog.steps.ts:22:17)
+        at /Users/jdprsi/Documents/AI-Driven QA System/.features-gen/sort-products.feature.spec.js:23:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/sort-products.feature-Sort-8b724-r-sorts-by-name-from-Z-to-A-golden/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [golden] › .features-gen/sort-products.feature.spec.js:17:3 › Sort products in the catalog › Problem user sorts by name from Z to A @card-sort-products @regression @SRT-05 @negative @no-auth 
+  4 skipped
+  3 passed (2.6s)

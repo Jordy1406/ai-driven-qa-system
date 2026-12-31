@@ -1,0 +1,5 @@
+# Laporan hasil run (HTML dashboard k6, JSON) tidak di-commit. Buat ulang:
+# K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=perf/reports/smoke.html npm run test:api
+*.html
+*.json
+k6-trend.md

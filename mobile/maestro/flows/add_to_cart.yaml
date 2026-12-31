@@ -1,0 +1,23 @@
+# Tambah produk pertama ke keranjang -> badge = 1 -> keranjang berisi produk itu.
+# Jalankan: maestro --device emulator-5554 test -e APP_ID=com.saucelabs.mydemoapp.android mobile/maestro/flows/add_to_cart.yaml
+appId: ${APP_ID}
+tags:
+  - regression
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: 'productIV'
+    index: 0
+- tapOn: 'Add to cart'
+- assertVisible:
+    id: 'cartTV'
+    text: '1'
+- tapOn: 'View cart'
+- assertVisible: 'My Cart'
+- assertVisible:
+    id: 'titleTV'
+    text: 'Sauce Labs Backpack'
+- assertVisible:
+    id: 'itemsTV'
+    text: '1 Items'

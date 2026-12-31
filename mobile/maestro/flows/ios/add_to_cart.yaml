@@ -1,0 +1,18 @@
+# iOS: tambah produk pertama ke keranjang -> keranjang berisi produk itu, 1 item.
+# Jalankan: maestro --device <UDID simulator> test -e APP_ID=com.saucelabs.mydemo.app.ios mobile/maestro/flows/ios/add_to_cart.yaml
+appId: ${APP_ID}
+tags:
+  - regression
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: 'Product Image'
+    index: 0
+- tapOn:
+    id: 'AddToCart'
+- tapOn:
+    id: 'Cart-tab-item'
+- assertVisible: 'My Cart'
+- assertVisible: 'Sauce Labs Backpack - Black'
+- assertVisible: '1 Items'

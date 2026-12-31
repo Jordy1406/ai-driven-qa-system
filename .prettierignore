@@ -1,0 +1,12 @@
+node_modules
+package-lock.json
+playwright-report
+test-results
+allure-results
+allure-report
+projects/api/reports
+.features-gen
+playwright/.auth
+perf/reports
+reports
+traceability.yaml

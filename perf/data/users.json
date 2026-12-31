@@ -1,0 +1,5 @@
+[
+  { "firstname": "Uno", "lastname": "QA", "totalprice": 100 },
+  { "firstname": "Rina", "lastname": "Tester", "totalprice": 250 },
+  { "firstname": "Budi", "lastname": "Automation", "totalprice": 75 }
+]

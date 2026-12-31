@@ -1,0 +1,21 @@
+# Login dengan akun demo yang ditampilkan di layar Login app (bod@example.com, lihat mobile/test-data/users.ts),
+# lalu cek user terkunci mendapat pesan error.
+# Jalankan: maestro --device emulator-5554 test -e APP_ID=com.saucelabs.mydemoapp.android mobile/maestro/flows/login.yaml
+appId: ${APP_ID}
+tags:
+  - regression
+---
+- launchApp:
+    clearState: true
+- tapOn: 'View menu'
+- tapOn: 'Login Menu Item'
+- assertVisible: 'Select a username and password from the list below, or click on the username to automatically populate the username and password.'
+# User terkunci -> error
+- tapOn: 'alice@example.com (locked out)'
+- tapOn: 'Tap to login with given credentials'
+- assertVisible: 'Sorry this user has been locked out.'
+# Akun demo standar -> kembali ke katalog
+- tapOn: 'bod@example.com'
+- tapOn: 'Tap to login with given credentials'
+- assertVisible: 'Products'
+- assertNotVisible: 'Tap to login with given credentials'

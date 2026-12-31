@@ -1,0 +1,16 @@
+{
+  "name": "ai-driven-qa",
+  "owner": { "name": "Jordy1406" },
+  "metadata": {
+    "description": "Marketplace plugin QA AI-assisted dari repo ai-driven-qa-system (kelas AI-Assisted Testing)."
+  },
+  "plugins": [
+    {
+      "name": "qa-kit",
+      "source": "./plugins/qa-kit",
+      "description": "Skill triage test gagal, subagent reviewer checklist, hook lint/test terkait/penjaga rahasia, Playwright MCP",
+      "version": "0.1.0",
+      "category": "testing"
+    }
+  ]
+}

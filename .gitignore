@@ -6,3 +6,19 @@ blob-report/
 .features-gen/
 playwright/.auth/
 .DS_Store
+.playwright-mcp/
+
+# Allure (S-B3)
+allure-results/
+allure-report/
+
+# Lighthouse CI (S-D4)
+reports/lighthouse/
+.lighthouseci/
+
+# S-A1
+demo-logs/
+
+# OWASP ZAP baseline (S-D3)
+reports/zap/
+reports/pages-local/

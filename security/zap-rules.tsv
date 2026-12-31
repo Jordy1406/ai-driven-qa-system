@@ -1,0 +1,12 @@
+# Aturan ZAP baseline (S-D3). Format zap-baseline: <id><TAB>IGNORE|WARN|FAIL<TAB>catatan (3 kolom, wajib TAB).
+# STATUS: USULAN, menunggu persetujuan QA.
+# Prinsip: FAIL hanya untuk aturan pasif yang PASS pada scan 2026-12-25 (gerbang regresi).
+# Aturan yang sekarang WARN tidak dicantumkan = tetap WARN.
+2	FAIL	Private IP Disclosure: IP internal bocor di response = info infrastruktur
+10003	FAIL	Vulnerable JS Library (Retire.js): deploy membawa library berkerentanan yang sudah diketahui
+10023	FAIL	Debug Error Messages: pesan debug/stack bocor ke pengguna
+10024	FAIL	Sensitive Information in URL: kredensial/token di URL tersimpan di log dan history
+10037	FAIL	X-Powered-By: server mulai membocorkan teknologi/versi lewat header
+10040	FAIL	Secure Pages Include Mixed Content: aset HTTP di halaman HTTPS bisa disadap/diubah
+10062	FAIL	PII Disclosure: data pribadi (mis. nomor kartu) muncul di response
+90022	FAIL	Application Error Disclosure: halaman error aplikasi membocorkan detail internal

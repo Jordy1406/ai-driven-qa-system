@@ -1,0 +1,12 @@
+# iOS: katalog tampil (nama produk pertama + gambar produk).
+# Jalankan: maestro --device <UDID simulator> test -e APP_ID=com.saucelabs.mydemo.app.ios mobile/maestro/flows/ios
+appId: ${APP_ID}
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- assertVisible: 'Sauce Labs Backpack - Black'
+- assertVisible:
+    id: 'Product Image'
+    index: 0

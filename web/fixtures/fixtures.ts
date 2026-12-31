@@ -5,6 +5,7 @@ import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
 import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
+import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 import { defaultProduct } from '../../test-data/checkout';
 
 /** Path storageState hasil web/setup/auth.setup.ts */
@@ -19,6 +20,7 @@ type PageObjects = {
   cartPage: CartPage;
   checkoutInfoPage: CheckoutInfoPage;
   checkoutOverviewPage: CheckoutOverviewPage;
+  checkoutCompletePage: CheckoutCompletePage;
   /** Precondition: keranjang bersih lalu berisi tepat 1 barang (defaultProduct). */
   cartWithItem: { productSlug: string };
 };
@@ -35,6 +37,7 @@ export const test = base.extend<PageObjects>({
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutInfoPage: async ({ page }, use) => use(new CheckoutInfoPage(page)),
   checkoutOverviewPage: async ({ page }, use) => use(new CheckoutOverviewPage(page)),
+  checkoutCompletePage: async ({ page }, use) => use(new CheckoutCompletePage(page)),
 
   cartWithItem: async ({ page, inventoryPage }, use) => {
     await inventoryPage.goto();

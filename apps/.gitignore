@@ -1,0 +1,5 @@
+# Aplikasi yang dites diunduh sendiri (lihat README.md), tidak di-commit
+*.apk
+*.app
+*.zip
+*.ipa

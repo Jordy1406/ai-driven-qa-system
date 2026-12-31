@@ -1,5 +1,5 @@
 import { Given, When, Then, expect } from '../fixtures/fixtures';
-import { checkoutInfo, checkoutErrors } from '../../test-data/checkout';
+import { checkoutInfo, checkoutErrors, checkoutComplete } from '../../test-data/checkout';
 
 type InfoKey = keyof typeof checkoutInfo;
 type FieldKey = keyof typeof checkoutErrors;
@@ -46,6 +46,10 @@ When('I cancel the checkout', async ({ checkoutInfoPage }) => {
   await checkoutInfoPage.cancel();
 });
 
+When('I finish the checkout', async ({ checkoutOverviewPage }) => {
+  await checkoutOverviewPage.finish();
+});
+
 Then('I should see the {string} page', async ({ page, checkoutOverviewPage }, title: string) => {
   await expect(page).toHaveURL(/\/checkout-step-two\.html$/);
   await expect(checkoutOverviewPage.title).toHaveText(title);
@@ -67,4 +71,17 @@ Then('I should be back on the cart page', async ({ page, cartPage }) => {
   await expect(page).toHaveURL(/\/cart\.html$/);
   await expect(cartPage.title).toHaveText('Your Cart');
   await cartPage.expectLoaded();
+});
+
+Then('I should see the order confirmation', async ({ page, checkoutCompletePage }) => {
+  await expect(page).toHaveURL(/\/checkout-complete\.html$/);
+  await expect(checkoutCompletePage.title).toHaveText(checkoutComplete.title);
+  await expect(checkoutCompletePage.completeHeader).toHaveText(checkoutComplete.header);
+});
+
+Then('the order total should equal the item total plus tax', async ({ checkoutOverviewPage }) => {
+  const { subtotal, tax, total } = await checkoutOverviewPage.summary();
+  expect(subtotal).toBeGreaterThan(0);
+  expect(tax).toBeGreaterThanOrEqual(0);
+  expect(total).toBeCloseTo(subtotal + tax, 2);
 });

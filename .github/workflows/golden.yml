@@ -1,0 +1,168 @@
+name: golden-suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  golden:
+    # Self-hosted runner = Mac pribadi: jangan jalankan kode dari PR fork.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      BASE_URL: https://www.saucedemo.com
+      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          # Tanpa cache: npm — runner self-hosted sudah punya ~/.npm lokal; restore cache 621 MB dari GitHub macet (2026-12-21).
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run typecheck
+      - run: npx playwright test --project=golden
+      # S-B3: Allure + history antar run (disimpan di luar workspace runner self-hosted).
+      - name: Allure report
+        if: ${{ !cancelled() }}
+        run: bash scripts/allure-report.sh
+        env:
+          ALLURE_HISTORY_DIR: ${{ runner.tool_cache }}/../allure-history/golden
+      # F7.2: titip report di disk runner (bukan artifact, kuota penuh) untuk job `pages`.
+      - name: Siapkan report untuk GitHub Pages
+        if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          dir="${{ runner.tool_cache }}/../allure-publish"
+          rm -rf "$dir" && mkdir -p "$dir"
+          if [ -d allure-report ]; then cp -R allure-report/. "$dir/"; fi
+      # Opsional: kuota artifact bisa habis (akun terkunci billing). Report tetap ada di
+      # folder kerja runner (playwright-report/), jadi kegagalan upload tidak menggagalkan job.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  # F7.2: Allure ke branch gh-pages. Hanya push ke main (tidak pernah dari PR); izin tulis hanya di job ini.
+  # Tetap jalan kalau golden merah, supaya kegagalan bisa dibaca di report.
+  # Mengandalkan satu runner self-hosted (job membaca folder yang ditulis job golden).
+  pages:
+    needs: golden
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: gh-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Publish Allure ke gh-pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export PAGES_REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash scripts/publish-gh-pages.sh "${{ runner.tool_cache }}/../allure-publish"
+
+  # F6.1: API fungsional (Playwright project `api`, Restful Booker).
+  api-func:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          # Tanpa cache: npm — runner self-hosted sudah punya ~/.npm lokal; restore cache 621 MB dari GitHub macet (2026-12-21).
+      - run: npm ci
+      - run: npm run test:api:func
+
+  # S-D2: contract test Petstore, dipisah dari api-func supaya outage server publik itu terbaca sendiri.
+  # Sengaja tetap blocking (tanpa continue-on-error): kalau kontrak tidak bisa diverifikasi atau dilanggar,
+  # run harus merah. 5xx sesaat sudah ditangani retry terbatas (api/get-with-retry.ts).
+  api-contract:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run test:api:contract
+
+  # F6.1: k6 SMOKE saja (server publik, p95 < 1500 ms sesuai keputusan user). Tidak ada load test di CI.
+  api-k6:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: k6 version
+      # S-B4: simpan ringkasan k6 tiap run; threshold tetap memerahkan job (langkah tren jalan walau k6 gagal).
+      - run: k6 run -e PROFILE=smoke -e P95=1500 --summary-export=perf/reports/summary.json perf/tests/booking.test.js
+      - name: Tren p95 k6
+        if: ${{ !cancelled() }}
+        run: node scripts/k6-trend.mjs
+        env:
+          K6_HISTORY_DIR: ${{ runner.tool_cache }}/../k6-history
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: k6-trend
+          path: |
+            perf/reports/k6-trend.md
+            perf/reports/k6-trend.html
+            perf/reports/k6-history.json
+            perf/reports/summary.json
+          if-no-files-found: ignore
+
+  # S-D4: Lighthouse CI ke halaman login SauceDemo (1 run, budget di lighthouserc.cjs).
+  lighthouse:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx playwright install chromium
+      - name: Lighthouse CI
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
+          npx lhci autorun --config=lighthouserc.cjs
+
+  # S-D3: OWASP ZAP baseline = spider 1 menit + PASSIVE scan saja (tanpa active scan/attack).
+  # WARN tidak memerahkan job; FAIL / scan gagal jalan memerahkan (kebijakan di scripts/zap-baseline.sh).
+  # Tanpa upload artifact (kuota penuh): ringkasan ke step summary, report HTML di workspace runner.
+  # Butuh Docker Desktop menyala di Mac runner.
+  zap:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, qa-mac]
+    timeout-minutes: 15
+    env:
+      BASE_URL: https://www.saucedemo.com
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cek Docker
+        run: docker info --format '{{.ServerVersion}}' || { echo "Docker Desktop di runner belum jalan."; exit 1; }
+      - name: ZAP baseline (pasif)
+        run: bash scripts/zap-baseline.sh
