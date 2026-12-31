@@ -9,6 +9,7 @@ esac
 case "$f" in
   */node_modules/*|*/.features-gen/*) ;;
   *.ts)
+    [ -x node_modules/.bin/eslint ] || exit 0 # proyek tanpa ESLint: diam saja
     if out=$(npx --no-install eslint --fix "$f" 2>&1); then
       jq -n --arg m "qa-kit: eslint --fix OK ($(basename "$f"))" '{systemMessage: $m}'
     else

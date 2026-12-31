@@ -11,6 +11,7 @@ case "$rel" in
   mobile/*) jq -n --arg m "qa-kit: $rel butuh device, jalankan manual (npm run test:android / test:ios:sim / test:mac)" '{systemMessage: $m}'; exit 0 ;;
   *) exit 0 ;;
 esac
+[ -x node_modules/.bin/playwright ] || exit 0 # proyek tanpa Playwright: diam saja
 if out=$(npx --no-install playwright test "$rel" --project="$project" --reporter=line 2>&1); then
   jq -n --arg m "qa-kit: test $rel HIJAU" '{systemMessage: $m}'
 else
