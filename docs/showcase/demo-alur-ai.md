@@ -3,7 +3,7 @@
 Kartu: `requirements/card-sort-products.md`. Perintah utama di Claude Code: `/qa-flow card-sort-products`
 (skill `.claude/skills/qa-flow/SKILL.md`). Target 5 menit, batas 7 menit.
 
-Status: naskah siap, **belum pernah dilatih**. Semua detik di bawah adalah perkiraan, bukan hasil ukur.
+Status: naskah siap, **belum pernah dilatih oleh user**. Kolom "Perkiraan" adalah perkiraan awal; waktu AI hasil ukur dry-run ada di bagian "Dry-run AI (2026-12-31)".
 
 ## Kalimat pembuka
 "Saya punya satu user story pendek. AI membantu menyusun test case, menulis automation, dan membuat draf bug report.
@@ -29,7 +29,7 @@ Membuat issue GitHub adalah persetujuan terpisah dan tidak dilakukan live di dem
 
 ### Jawaban di Gate 1 (salin)
 ```
-Setuju. Klarifikasi soal sort tersimpan: belum ada keputusan, biarkan @clarification @skip.
+Setuju. Klarifikasi soal sort tersimpan dan pertanyaan klarifikasi lainnya: belum ada keputusan, biarkan @clarification @skip.
 Automasi hanya yang belum tercakup SRT-01/SRT-02, pakai tag @card-sort-products.
 Tambahkan satu scenario @no-auth: login sebagai "problem" (test-data/users.ts), pilih Name (Z to A),
 expected nama terurut turun sesuai AC3.
@@ -39,6 +39,30 @@ Kenapa `problem_user`: dengan `standard_user` sort berjalan sesuai AC, jadi lang
 tidak ada bug untuk dilaporkan. `problem_user` adalah akun demo SauceDemo yang pada verifikasi di bawah gagal
 mengurutkan. Katakan terus terang di demo bahwa ini akun latihan yang perilakunya memang berbeda.
 Scenario merah ini hanya untuk demo; jangan di-commit ke suite (lihat "Reset sesudah latihan").
+
+## Dry-run AI (2026-12-31)
+
+Dijalankan sekali oleh subagent asli `.claude/agents/` tanpa waktu manusia (baca, ketik di gate, bicara).
+Semua output tersimpan di `docs/showcase/backup-demo-sort/` (cadangan D di bawah).
+
+| Tahap | Waktu AI terukur | Perkiraan naskah |
+|---|---|---|
+| 01 Analisis | 43 dtk | 70 |
+| G1 | 13 dtk | 20 |
+| 02 Automation (terlama) | 76 dtk | 90 |
+| G2 | 0 dtk | 20 |
+| 03 Run & triase | 33 dtk | 30 |
+| 04 Bug report | 46 dtk | 45 |
+| **Total** | **211 dtk** | 275 |
+
+Perkiraan live = 211 + pembuka/penutup + ±40 dtk baca di G1/G2 ≈ 276 dtk: pas di target 5 menit, tanpa sisa.
+Hasil merah: SRT-05 (`problem` + Name (Z to A)) gagal di `web/steps/catalog.steps.ts:22`, urutan tetap A→Z.
+Catatan dari dry-run:
+- Analyst mengajukan 4 pertanyaan klarifikasi tambahan (harga tinggi→rendah, kembali ke A→Z, harga sama, `problem_user` masuk scope?). Jawaban Gate 1 di atas sudah mencakup "pertanyaan lainnya".
+- Setelah langkah 04 cek `git status`: bug reporter sempat menyimpan screenshot di root repo.
+- Jangan commit hasil demo: SRT-05 merah akan membuat CI golden merah.
+
+Usulan pangkas kalau latihan > 270 dtk (lihat `backup-demo-sort/README.md`): jalankan 01 sebelum kelas lalu mulai live dari 02; minta 02 tanpa uji mutasi; di G2 tunjukkan `.feature` + 3 step Then saja; di 04 tunjukkan bug report tersimpan.
 
 ## Perilaku sort yang sudah diverifikasi (2026-12-26)
 
@@ -98,6 +122,10 @@ Sebut bahwa ini dari story checkout, bukan sort.
 **B. Tunjukkan runner saja**
 `npm run smoke` (2026-12-26: 4 passed, 2.6 detik), lalu `npm run report`.
 Untuk test sort yang sudah ada: `npx playwright test --project=golden --grep @card-catalog`.
+
+**D. Backup hasil dry-run sort (paling dekat dengan demo asli)**
+Buka berurutan `docs/showcase/backup-demo-sort/`: `01-test-design.md` → `02-diff.patch` → `03-run-output.txt` + `03-triage.md` → `04-bugreport.md` + screenshot.
+Bisa juga diterapkan ulang: `git apply docs/showcase/backup-demo-sort/02-diff.patch` lalu jalankan langkah 3 (ingat reset sesudahnya).
 
 **C. Tanpa jaringan:** buka file di `docs/examples/checkout-story/` (testcases, review, run, bugreport).
 Test tidak bisa jalan karena aplikasinya di internet.
