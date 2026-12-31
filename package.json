@@ -25,6 +25,7 @@
     "test:api:contract": "playwright test --project=api-contract",
     "report:pages:local": "bash scripts/pages-local.sh",
     "demo": "bash scripts/demo.sh",
+    "demo:video": "bash scripts/demo-video.sh",
     "test:android": "cd mobile && npx wdio run wdio.android.conf.ts",
     "test:android:real": "cd mobile && DEVICE=real npx wdio run wdio.android.conf.ts",
     "test:ios": "cd mobile && DEVICE=real npx wdio run wdio.ios.conf.ts",
